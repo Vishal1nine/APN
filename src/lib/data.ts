@@ -3,7 +3,7 @@
 // Contact people (10-digit Indian numbers). Each gets a tap-to-call link and a WhatsApp chat link.
 // Only the name is shown on the site; the number is used inside the links.
 const contacts = [
-  { name: "Prashant Mishra", number: "7980364691" },
+  { name: "Prashant Mishra", number: "7687085255" },
   { name: "Nawab Ali", number: "7003209939" },
 ];
 

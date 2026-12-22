@@ -243,4 +243,8 @@ Newest entries at the bottom. Use this format:
 - The enquiry email address stays prashant.apnevents@gmail.com. A test address was tried and reverted before release.
 - Files touched: `src/app/api/contact/route.ts`, `instructions.md`.
 
+### 2026-12-22: New phone number for Prashant Mishra
+- Prashant Mishra's number is now +91 76870 85255 (was +91 79803 64691). The call button and the WhatsApp chat link both use the new number. Nawab Ali's number is unchanged.
+- File touched: `src/lib/data.ts` (`contacts`).
+
 <!-- Add new entries below this line -->
