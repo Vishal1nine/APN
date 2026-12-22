@@ -13,8 +13,9 @@ export const company = {
   city: "Kolkata, West Bengal", // short form, used in the About text
   address: "F/H-16, Swamiji Pally, Somenath Apartment, P.O, P.S, Jyangra, Baguiati, Kolkata, West Bengal 700159",
   mapsUrl: "https://www.google.com/maps/place/APN+Events+%26+Promotions/@22.6098369,88.4333148,17z/data=!3m1!4b1!4m6!3m5!1s0x3a02755f57d50b37:0x70b4a0ff8a70a806!8m2!3d22.6098369!4d88.4358897!16s%2Fg%2F11y33w44cw",
-  // Business email. While empty, the email icon is dimmed and does nothing. Add the address to turn it on.
-  email: "",
+  // Business email: used by the Gmail icon and as the inbox that receives website enquiries.
+  // Temporary Gmail address until the company domain email exists; update it here then.
+  email: "prashant.apnevents@gmail.com",
   people: contacts.map((c) => ({
     name: c.name,
     tel: `tel:+91${c.number}`, // opens the phone's dialer
