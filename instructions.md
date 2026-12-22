@@ -27,7 +27,7 @@ This file explains how the website works and records every change made to it, so
 | Fonts | Cormorant Garamond (headings), Outfit (body), installed from npm (`@fontsource`) | Matches the serif logo wordmark; served from the site itself |
 | Backend | Next.js API route (`src/app/api/contact/route.ts`) | Receives the enquiry form |
 | Media (planned) | Cloudinary for web-ready photos/videos; Google Drive (5 TB) as the master archive of originals | Auto-resizes and streams media quickly |
-| Email (planned) | Resend | Sends enquiries to the owner's inbox |
+| Email | Gmail (SMTP via nodemailer) | Sends enquiries to the company inbox |
 | Hosting (planned) | Vercel (connected to the GitHub repo) | Publishes automatically on every push |
 
 ## 3. Brand design (taken from the logo)
@@ -87,27 +87,30 @@ apn-events/
 └── instructions.md          this file
 ```
 
-## 7. Enquiry emails (Resend) and environment settings
+## 7. Enquiry emails (Gmail) and environment settings
 
-Every enquiry from the "Send enquiry" form is emailed to `company.email` in `src/lib/data.ts` (currently prashantmishra.apnevents@gmail.com). Replying to that email goes straight to the customer if they gave an email address.
+Every enquiry from the "Send enquiry" form is emailed to `company.email` in `src/lib/data.ts` (currently prashant.apnevents@gmail.com). The email is sent through that same Gmail account, so replying goes straight to the customer when they gave an email address.
 
-**One-time setup**
-1. Create a free account at resend.com. **Sign up with the same Gmail address that should receive enquiries** (the test sender can only deliver to the account owner's email).
-2. In Resend: API Keys → Create API Key → copy it.
-3. Add it as `RESEND_API_KEY`:
-   - On a computer for testing: copy `.env.example` to `.env.local` and paste the key after `RESEND_API_KEY=`.
-   - On the live site: Vercel → Project → Settings → Environment Variables → add `RESEND_API_KEY`, then redeploy.
-4. Send a test enquiry from the site and check the Gmail inbox (and the Spam folder the first time).
+**One-time setup (about 5 minutes)**
+1. Sign in to the company Gmail account and open myaccount.google.com → Security.
+2. Turn on **2-Step Verification** if it is not on already (Google requires it for app passwords).
+3. Search for **App passwords** in the account page, create one named "APN website", and copy the 16-letter code. (This is not the Gmail password. If anyone leaks it, delete it there and make a new one.)
+4. Add it as `GMAIL_APP_PASSWORD`:
+   - Testing on a computer: copy `.env.example` to `.env.local` and paste the code after `GMAIL_APP_PASSWORD=`. Restart `npm run dev`.
+   - Live site: Vercel → Project → Settings → Environment Variables → add `GMAIL_APP_PASSWORD`, then redeploy.
+5. Send a test enquiry from the site. Check the inbox and the Spam folder the first time. The email appears as sent from the account to itself.
 
 | Name | Purpose |
 | --- | --- |
-| `RESEND_API_KEY` | Required. Without it, enquiries are NOT delivered and the visitor sees an error message asking them to call or WhatsApp |
-| `CONTACT_TO_EMAIL` | Optional. Overrides the inbox (default: `company.email`) |
-| `CONTACT_FROM_EMAIL` | Optional. Sender shown on the email (default: Resend's test sender `onboarding@resend.dev`) |
+| `GMAIL_APP_PASSWORD` | Required. Without it, enquiries are NOT delivered and the visitor sees an error message asking them to call or WhatsApp |
+| `GMAIL_USER` | Optional. Gmail account used to send (default: `company.email`) |
+| `CONTACT_TO_EMAIL` | Optional. Inbox that receives enquiries (default: `company.email`) |
 
-**When the company domain is bought:** verify the domain in Resend (add the DNS records it shows), set `CONTACT_FROM_EMAIL` to an address on that domain, and change `company.email` in `src/lib/data.ts` to the new company address.
+**Limits:** a normal Gmail account can send about 500 emails a day, which is plenty for enquiries.
 
-**Local testing:** with `npm run dev` and no key, enquiries are only printed in the Terminal. On the live site a missing key is reported as an error, never as success.
+**When the company domain is bought:** change `company.email` to the new address. If it is a Google Workspace or other mailbox, create its app password or SMTP login the same way. A dedicated sending service such as Resend (resend.com) is also an option later.
+
+**Local testing:** with `npm run dev` and no password, enquiries are only printed in the Terminal. On the live site a missing password is reported as an error, never as success.
 
 ## 8. Working with GitHub
 
@@ -123,7 +126,7 @@ Every enquiry from the "Send enquiry" form is emailed to `company.email` in `src
 ## 9. Going live (to do)
 
 1. Create a Vercel account and import the GitHub repo.
-2. Add the environment setting from section 7 (`RESEND_API_KEY`).
+2. Add the environment setting from section 7 (`GMAIL_APP_PASSWORD`).
 3. Deploy, then test the form, gallery and mobile view on the live link.
 4. Connect the company domain (buy one, then add it in Vercel's Domains settings).
 5. Record the live link and domain in section 1.
@@ -134,7 +137,7 @@ Every enquiry from the "Send enquiry" form is emailed to `company.email` in `src
 - [ ] Add the business email address in `company.email` (data.ts) so the Gmail icon works
 - [ ] Add the real hero slideshow photos (`heroSlides`) and confirm the International Events text with the client
 - [ ] Cloudinary account created in the client's name; login given to the client
-- [ ] Resend account in the client's name, domain verified, enquiry email tested (section 7)
+- [ ] Enquiry email tested end to end on the live site; app password created under the client's own Gmail or mailbox (section 7)
 - [ ] Replace the temporary Gmail address in `company.email` with the company domain email
 - [ ] Vercel project and domain registered in the client's name or transferred to them
 - [ ] GitHub repo access given to the client (Settings → Collaborators) or ownership transferred (Settings → Danger Zone → Transfer)
@@ -228,11 +231,11 @@ Newest entries at the bottom. Use this format:
 - Files touched: `src/lib/data.ts`, `src/components/Contact.tsx`, `src/components/About.tsx`, `instructions.md`.
 
 ### 2026-12-22: Enquiries are emailed to the company
-- `company.email` set to prashantmishra.apnevents@gmail.com (temporary until the company domain is bought). The Gmail icon in the Contact section now opens a new email to this address.
-- The enquiry form now emails every enquiry (name, phone, email, event type, date, message) to this address through Resend. Replying goes to the customer when they gave an email.
+- `company.email` set to prashant.apnevents@gmail.com (temporary until the company domain is bought). The Gmail icon in the Contact section now opens a new email to this address.
+- The enquiry form now emails every enquiry (name, phone, email, event type, date, message) to this address, sent through the same Gmail account (SMTP, using the `nodemailer` package). Replying goes to the customer when they gave an email.
+- No third-party sending service is used for now. A Google App password must be added as `GMAIL_APP_PASSWORD` (setup steps in section 7).
 - If email delivery is not set up, the live site no longer shows a false "Thank you": the visitor sees an error asking them to call or WhatsApp. (Before, the enquiry was only written to a log.)
-- Setup steps for the Resend key are in section 7. The key itself is not in the code and must be added by the account owner.
 - Added `.env.example` to the repository (it was previously ignored) and noted in `.gitignore`.
-- Files touched: `src/app/api/contact/route.ts`, `src/lib/data.ts`, `src/components/Contact.tsx`, `.env.example`, `.gitignore`, `instructions.md`.
+- Files touched: `src/app/api/contact/route.ts`, `src/lib/data.ts`, `src/components/Contact.tsx`, `package.json`, `package-lock.json`, `.env.example`, `.gitignore`, `instructions.md`.
 
 <!-- Add new entries below this line -->
