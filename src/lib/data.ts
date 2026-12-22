@@ -11,20 +11,20 @@ export const company = {
 
 export const services = [
   {
-    title: "Events",
-    text: "Weddings, corporate galas, conferences and celebrations, planned and run end to end so you can enjoy the day.",
+    title: "Corporate & Medical Events",
+    text: "Invitation-only conferences, product launches, medical symposiums and gala dinners, hosted in premium 5-star hotels and venues. We manage the guest list, venue, stage, hospitality and flow so your audience gets a seamless, polished experience.",
   },
   {
-    title: "Brand Activations",
-    text: "Experiences that put your brand in front of people: pop-ups, roadshows, sampling drives and launch moments.",
+    title: "Activations & Promotions",
+    text: "Bring your product to the people. We run on-ground brand activations and promotions in malls, retail spaces and busy public areas, with trained promoters, engaging set-ups and live customer interaction that turn footfall into awareness.",
   },
   {
-    title: "Promotions",
-    text: "On-ground and campaign promotions with trained promoters, stalls, mall and retail activity, and reporting.",
+    title: "Branch & Space Branding",
+    text: "Complete branding solutions for banks and corporate offices. From signage and wall graphics to interiors and display elements, we transform a branch into a consistent, professional reflection of your brand.",
   },
   {
-    title: "Production & Decor",
-    text: "Stage, sound, lighting, themed decor and fabrication that make a venue feel like nothing else.",
+    title: "Exhibition Stalls",
+    text: "Custom-designed and fabricated stalls for trade shows and exhibitions, from fashion and clothing expos to heavy vehicle and industrial fairs. Eye-catching, sturdy and visitor-friendly stands that make your brand stand out on the floor.",
   },
 ];
 
