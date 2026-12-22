@@ -11,7 +11,7 @@ export const company = {
 
 export const services = [
   {
-    title: "Corporate & Medical Events",
+    title: "Events",
     text: "Invitation-only conferences, product launches, medical symposiums and gala dinners, hosted in premium 5-star hotels and venues. We manage the guest list, venue, stage, hospitality and flow so your audience gets a seamless, polished experience.",
   },
   {
@@ -19,11 +19,11 @@ export const services = [
     text: "Bring your product to the people. We run on-ground brand activations and promotions in malls, retail spaces and busy public areas, with trained promoters, engaging set-ups and live customer interaction that turn footfall into awareness.",
   },
   {
-    title: "Branch & Space Branding",
+    title: "Branding",
     text: "Complete branding solutions for banks and corporate offices. From signage and wall graphics to interiors and display elements, we transform a branch into a consistent, professional reflection of your brand.",
   },
   {
-    title: "Exhibition Stalls",
+    title: "Exhibitions",
     text: "Custom-designed and fabricated stalls for trade shows and exhibitions, from fashion and clothing expos to heavy vehicle and industrial fairs. Eye-catching, sturdy and visitor-friendly stands that make your brand stand out on the floor.",
   },
 ];

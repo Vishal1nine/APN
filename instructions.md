@@ -162,10 +162,11 @@ Newest entries at the bottom. Use this format:
 
 ### 2026-12-22: Rewrote the four service cards
 - Replaced the generic service text with professional descriptions based on what the company actually does:
-  1. Corporate & Medical Events
+  1. Events
   2. Activations & Promotions
-  3. Branch & Space Branding
-  4. Exhibition Stalls
+  3. Branding
+  4. Exhibitions
+- Card names set as requested by the owner: Events, Activations & Promotions, Branding, Exhibitions.
 - File touched: `src/lib/data.ts` (`services`).
 - Note: other parts of the site (hero text, gallery categories, enquiry form options, About text) still mention weddings and need aligning with these services.
 
