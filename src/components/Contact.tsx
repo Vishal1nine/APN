@@ -43,7 +43,7 @@ export function Contact() {
         <Reveal className="lg:col-span-2">
           <div className="space-y-7 rounded-2xl border border-line bg-card p-8">
             <div>
-              <p className="text-xs uppercase tracking-widest text-white/40">Call or WhatsApp us</p>
+              <p className="text-xs uppercase tracking-widest text-white/40">Talk to our team</p>
               <ul className="mt-3 space-y-3">
                 {company.people.map((ph) => (
                   <li key={ph.tel} className="flex items-center justify-between gap-3 rounded-xl border border-line bg-black/30 p-3 pl-4">
