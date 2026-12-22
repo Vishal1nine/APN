@@ -160,4 +160,13 @@ Newest entries at the bottom. Use this format:
 - Created the repo `Vishal1nine/APN` and pushed the project (branch `main`).
 - Fixed a 403 push error by clearing the old saved login and using a classic token with the `repo` permission.
 
+### 2026-12-22: Rewrote the four service cards
+- Replaced the generic service text with professional descriptions based on what the company actually does:
+  1. Corporate & Medical Events
+  2. Activations & Promotions
+  3. Branch & Space Branding
+  4. Exhibition Stalls
+- File touched: `src/lib/data.ts` (`services`).
+- Note: other parts of the site (hero text, gallery categories, enquiry form options, About text) still mention weddings and need aligning with these services.
+
 <!-- Add new entries below this line -->
