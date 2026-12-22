@@ -74,17 +74,8 @@ export function Contact() {
             </div>
 
             <div>
-              <p className="text-xs uppercase tracking-widest text-white/40">Based in</p>
-              <p className="text-lg">{company.address}</p>
-              <a
-                href={company.mapsUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-1 inline-flex items-center gap-1.5 text-sm text-teal hover:underline"
-              >
-                <MapPinIcon className="h-4 w-4" />
-                View on Google Maps
-              </a>
+              <p className="text-xs uppercase tracking-widest text-white/40">Our address</p>
+              <p className="mt-1 text-lg leading-snug">{company.address}</p>
             </div>
 
             <div>

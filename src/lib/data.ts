@@ -10,8 +10,9 @@ const contacts = [
 export const company = {
   name: "APN Events & Promotions",
   tagline: "Events | Activations | Promotions",
-  address: "Kolkata, West Bengal", // replace with the full street address shown on the Google Maps listing
-  mapsUrl: "https://www.google.com/maps/place/APN+Events+%26+Promotions/@22.6098369,88.4333148,17z/data=!3m1!4b1!4m6!3m5!1s0x3a02755f57d50b37:0x70b4a0ff8a70a806!8m2!3d22.6098369!4d88.4358897",
+  city: "Kolkata, West Bengal", // short form, used in the About text
+  address: "F/H-16, Swamiji Pally, Somenath Apartment, P.O, P.S, Jyangra, Baguiati, Kolkata, West Bengal 700159",
+  mapsUrl: "https://www.google.com/maps/place/APN+Events+%26+Promotions/@22.6098369,88.4333148,17z/data=!3m1!4b1!4m6!3m5!1s0x3a02755f57d50b37:0x70b4a0ff8a70a806!8m2!3d22.6098369!4d88.4358897!16s%2Fg%2F11y33w44cw",
   // Business email. While empty, the email icon is dimmed and does nothing. Add the address to turn it on.
   email: "",
   people: contacts.map((c) => ({

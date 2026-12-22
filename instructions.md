@@ -53,7 +53,7 @@ Check a production build before publishing: `npm run build`.
 | --- | --- |
 | Contact people (name and phone; call and WhatsApp links are created from these), address, business email | `src/lib/data.ts` → `contacts` and `company` (`email` turns the Gmail icon on) |
 | Instagram, Facebook, Google Maps icons and links | `src/lib/data.ts` → `socials` |
-| Address text and Google Maps link | `src/lib/data.ts` → `company.address` and `company.mapsUrl` |
+| Full address (Contact section), short city name (About text), Google Maps link | `src/lib/data.ts` → `company.address`, `company.city`, `company.mapsUrl` |
 | Services | `src/lib/data.ts` → `services` |
 | Gallery photos and videos | `src/lib/data.ts` → `gallery` (set `src` to the image URL, `video` to a clip or YouTube/Vimeo embed URL) |
 | Stats (events delivered, years...) | `src/lib/data.ts` → `stats` |
@@ -121,7 +121,6 @@ Until these are set, enquiries are only printed in the server log (not emailed).
 ## 10. Handover checklist
 
 - [ ] Replace all placeholder content (stats, testimonials, "Photo coming soon" tiles)
-- [ ] Replace the address text (`company.address`) with the full street address from the Google Maps listing
 - [ ] Add the business email address in `company.email` (data.ts) so the Gmail icon works
 - [ ] Add the real hero slideshow photos (`heroSlides`) and confirm the International Events text with the client
 - [ ] Cloudinary account created in the client's name; login given to the client
@@ -210,5 +209,11 @@ Newest entries at the bottom. Use this format:
 - Contact section: the dimmed Google "G" placeholder icon is replaced by a **map pin icon** that opens the Google Maps listing in a new tab, and a "View on Google Maps" link now sits under the address.
 - The address text is still the short "Kolkata, West Bengal". The full street address could not be read from the Maps link automatically, so it needs to be copied from the listing into `company.address` (it also feeds the About text).
 - Files touched: `src/lib/data.ts`, `src/components/Contact.tsx`, `src/components/icons.tsx`, `instructions.md`.
+
+### 2026-12-22: Full address added; Maps link only on the icon
+- Contact section now shows the full address: F/H-16, Swamiji Pally, Somenath Apartment, P.O, P.S, Jyangra, Baguiati, Kolkata, West Bengal 700159 (label changed from "Based in" to "Our address").
+- Removed the "View on Google Maps" text link. The Google Maps link is now only on the map pin icon in the "Connect with us" row.
+- The About text keeps the short form "Kolkata, West Bengal" (new `company.city` field).
+- Files touched: `src/lib/data.ts`, `src/components/Contact.tsx`, `src/components/About.tsx`, `instructions.md`.
 
 <!-- Add new entries below this line -->

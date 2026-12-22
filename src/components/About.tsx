@@ -11,7 +11,7 @@ export function About() {
             Rooted in <span className="italic">care</span>, built for impact
           </h2>
           <p className="mt-6 leading-relaxed text-white/65">
-            {company.name} is a full-service event management and promotions company based in {company.address}.
+            {company.name} is a full-service event management and promotions company based in {company.city}.
             Like the lotus in our logo, every event we build starts from a simple idea and opens up, petal by petal,
             into something beautiful.
           </p>
