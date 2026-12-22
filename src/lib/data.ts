@@ -1,13 +1,30 @@
 // All editable site content lives here. Later this can be replaced by a CMS (e.g. Sanity).
 
+// Phone numbers (10 digits, India). Each one gets a tap-to-call link and a WhatsApp chat link.
+const phoneNumbers = ["7980364691", "7003209939"];
+
 export const company = {
   name: "APN Events & Promotions",
   tagline: "Events | Activations | Promotions",
-  phone: "+91 00000 00000",
-  whatsapp: "910000000000", // country code + number, no "+" or spaces
-  email: "hello@apnevents.example",
   address: "Kolkata, West Bengal",
+  phones: phoneNumbers.map((n) => ({
+    display: `+91 ${n.slice(0, 5)} ${n.slice(5)}`,
+    tel: `tel:+91${n}`, // opens the phone's dialer
+    whatsapp: `https://wa.me/91${n}?text=${encodeURIComponent("Hi APN Events, I would like to discuss an event.")}`,
+  })),
 };
+
+// Social icons shown in the Contact section (icon only). Leave `href` empty until the page exists;
+// the icon is then shown dimmed and is not clickable.
+export const socials: { id: "instagram" | "facebook" | "google"; name: string; href: string }[] = [
+  { id: "instagram", name: "Instagram", href: "https://www.instagram.com/apn_events/" },
+  {
+    id: "facebook",
+    name: "Facebook",
+    href: "https://www.facebook.com/iDoEventsEntertainment?rdid=eVBzdQZklMug4zjh&share_url=https%3A%2F%2Fwww.facebook.com%2Fshare%2F1EAem3WquZ%2F",
+  },
+  { id: "google", name: "Google Business Profile", href: "" }, // add the Google Business page link here later
+];
 
 export const services = [
   {
