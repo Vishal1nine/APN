@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { company, socials } from "@/lib/data";
-import { FacebookIcon, GmailIcon, GoogleIcon, InstagramIcon, PhoneIcon, WhatsAppIcon } from "./icons";
+import { FacebookIcon, GmailIcon, InstagramIcon, MapPinIcon, PhoneIcon, WhatsAppIcon } from "./icons";
 import { Reveal, SectionHeading } from "./Reveal";
 
 type Status = "idle" | "sending" | "sent" | "error";
@@ -76,13 +76,22 @@ export function Contact() {
             <div>
               <p className="text-xs uppercase tracking-widest text-white/40">Based in</p>
               <p className="text-lg">{company.address}</p>
+              <a
+                href={company.mapsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-1 inline-flex items-center gap-1.5 text-sm text-teal hover:underline"
+              >
+                <MapPinIcon className="h-4 w-4" />
+                View on Google Maps
+              </a>
             </div>
 
             <div>
               <p className="text-xs uppercase tracking-widest text-white/40">Connect with us</p>
               <ul className="mt-3 flex gap-3">
                 {socials.map((s) => {
-                  const Icon = s.id === "instagram" ? InstagramIcon : s.id === "facebook" ? FacebookIcon : GoogleIcon;
+                  const Icon = s.id === "instagram" ? InstagramIcon : s.id === "facebook" ? FacebookIcon : MapPinIcon;
                   const base = "flex h-12 w-12 items-center justify-center rounded-full border border-line";
                   return (
                     <li key={s.id}>
