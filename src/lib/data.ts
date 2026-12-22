@@ -10,7 +10,8 @@ const contacts = [
 export const company = {
   name: "APN Events & Promotions",
   tagline: "Events | Activations | Promotions",
-  address: "Kolkata, West Bengal",
+  address: "Kolkata, West Bengal", // replace with the full street address shown on the Google Maps listing
+  mapsUrl: "https://www.google.com/maps/place/APN+Events+%26+Promotions/@22.6098369,88.4333148,17z/data=!3m1!4b1!4m6!3m5!1s0x3a02755f57d50b37:0x70b4a0ff8a70a806!8m2!3d22.6098369!4d88.4358897",
   // Business email. While empty, the email icon is dimmed and does nothing. Add the address to turn it on.
   email: "",
   people: contacts.map((c) => ({
@@ -22,14 +23,14 @@ export const company = {
 
 // Social icons shown in the Contact section (icon only). Leave `href` empty until the page exists;
 // the icon is then shown dimmed and is not clickable.
-export const socials: { id: "instagram" | "facebook" | "google"; name: string; href: string }[] = [
+export const socials: { id: "instagram" | "facebook" | "maps"; name: string; href: string }[] = [
   { id: "instagram", name: "Instagram", href: "https://www.instagram.com/apn_events/" },
   {
     id: "facebook",
     name: "Facebook",
     href: "https://www.facebook.com/iDoEventsEntertainment?rdid=eVBzdQZklMug4zjh&share_url=https%3A%2F%2Fwww.facebook.com%2Fshare%2F1EAem3WquZ%2F",
   },
-  { id: "google", name: "Google Business Profile", href: "" }, // add the Google Business page link here later
+  { id: "maps", name: "Google Maps", href: company.mapsUrl },
 ];
 
 export const services = [

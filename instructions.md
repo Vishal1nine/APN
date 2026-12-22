@@ -52,7 +52,8 @@ Check a production build before publishing: `npm run build`.
 | To change | Edit this file |
 | --- | --- |
 | Contact people (name and phone; call and WhatsApp links are created from these), address, business email | `src/lib/data.ts` → `contacts` and `company` (`email` turns the Gmail icon on) |
-| Instagram, Facebook, Google Business icons and links | `src/lib/data.ts` → `socials` (paste the Google Business page link into the empty `href` and the icon becomes clickable) |
+| Instagram, Facebook, Google Maps icons and links | `src/lib/data.ts` → `socials` |
+| Address text and Google Maps link | `src/lib/data.ts` → `company.address` and `company.mapsUrl` |
 | Services | `src/lib/data.ts` → `services` |
 | Gallery photos and videos | `src/lib/data.ts` → `gallery` (set `src` to the image URL, `video` to a clip or YouTube/Vimeo embed URL) |
 | Stats (events delivered, years...) | `src/lib/data.ts` → `stats` |
@@ -120,7 +121,7 @@ Until these are set, enquiries are only printed in the server log (not emailed).
 ## 10. Handover checklist
 
 - [ ] Replace all placeholder content (stats, testimonials, "Photo coming soon" tiles)
-- [ ] Add the Google Business Profile link in `socials` once the page is created
+- [ ] Replace the address text (`company.address`) with the full street address from the Google Maps listing
 - [ ] Add the business email address in `company.email` (data.ts) so the Gmail icon works
 - [ ] Add the real hero slideshow photos (`heroSlides`) and confirm the International Events text with the client
 - [ ] Cloudinary account created in the client's name; login given to the client
@@ -203,5 +204,11 @@ Newest entries at the bottom. Use this format:
 - Because the name is longer, the menu button now appears below 1280px wide (was 1024px). Wider screens show the full link bar.
 - Contact card label changed from "Call or WhatsApp us" to "Talk to our team".
 - Files touched: `src/components/Navbar.tsx`, `src/components/Contact.tsx`, `instructions.md`.
+
+### 2026-12-22: Google Maps link and icon
+- Added the Google Maps listing of APN Events & Promotions (stored as `company.mapsUrl` in `src/lib/data.ts`).
+- Contact section: the dimmed Google "G" placeholder icon is replaced by a **map pin icon** that opens the Google Maps listing in a new tab, and a "View on Google Maps" link now sits under the address.
+- The address text is still the short "Kolkata, West Bengal". The full street address could not be read from the Maps link automatically, so it needs to be copied from the listing into `company.address` (it also feeds the About text).
+- Files touched: `src/lib/data.ts`, `src/components/Contact.tsx`, `src/components/icons.tsx`, `instructions.md`.
 
 <!-- Add new entries below this line -->
