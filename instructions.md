@@ -89,7 +89,7 @@ apn-events/
 
 ## 7. Enquiry emails (Gmail) and environment settings
 
-Every enquiry from the "Send enquiry" form is emailed to `company.email` in `src/lib/data.ts` (currently prashant.apnevents@gmail.com). The email is sent through that same Gmail account, so replying goes straight to the customer when they gave an email address.
+Every enquiry from the "Send enquiry" form is emailed to `company.email` in `src/lib/data.ts` (currently shawvishal75@gmail.com, a temporary test address; the intended one is prashant.apnevents@gmail.com). The email is sent through that same Gmail account, so replying goes straight to the customer when they gave an email address.
 
 **One-time setup (about 5 minutes)**
 1. Sign in to the company Gmail account and open myaccount.google.com → Security.
@@ -110,7 +110,7 @@ Every enquiry from the "Send enquiry" form is emailed to `company.email` in `src
 
 **When the company domain is bought:** change `company.email` to the new address. If it is a Google Workspace or other mailbox, create its app password or SMTP login the same way. A dedicated sending service such as Resend (resend.com) is also an option later.
 
-**Local testing:** with `npm run dev` and no password, enquiries are only printed in the Terminal. On the live site a missing password is reported as an error, never as success.
+**Local testing:** the app password must belong to the Gmail account in `company.email` (that account sends the email), or set `GMAIL_USER` to the account the password belongs to. A missing password is reported as an error on the form, never as success, and the Terminal running `npm run dev` shows the exact reason.
 
 ## 8. Working with GitHub
 
@@ -237,5 +237,10 @@ Newest entries at the bottom. Use this format:
 - If email delivery is not set up, the live site no longer shows a false "Thank you": the visitor sees an error asking them to call or WhatsApp. (Before, the enquiry was only written to a log.)
 - Added `.env.example` to the repository (it was previously ignored) and noted in `.gitignore`.
 - Files touched: `src/app/api/contact/route.ts`, `src/lib/data.ts`, `src/components/Contact.tsx`, `package.json`, `package-lock.json`, `.env.example`, `.gitignore`, `instructions.md`.
+
+### 2026-12-22: Temporary test address; honest errors while testing
+- `company.email` temporarily set to shawvishal75@gmail.com to test enquiry delivery (the Gmail icon and the enquiry inbox both use it). **Switch it back to prashant.apnevents@gmail.com after testing.**
+- While testing locally, a missing `GMAIL_APP_PASSWORD` now shows the error on the form (before, local runs showed "Thank you" without sending anything). The Terminal prints the reason.
+- Files touched: `src/lib/data.ts`, `src/app/api/contact/route.ts`, `instructions.md`.
 
 <!-- Add new entries below this line -->
