@@ -1,0 +1,163 @@
+# APN Events & Promotions: Website Instructions & Change Log
+
+This file explains how the website works and records every change made to it, so anyone can take over the project. **Add a new entry to the Change Log (at the bottom) every time something changes.**
+
+> Never write passwords, tokens or API keys in this file. Keep them in `.env.local` (not uploaded to GitHub) or in your hosting dashboard.
+
+---
+
+## 1. Project at a glance
+
+| Item | Details |
+| --- | --- |
+| Client | APN Events & Promotions (tagline: Events \| Activations \| Promotions) |
+| Purpose | Portfolio / showcase website with photo and video gallery and an enquiry form |
+| Repository | https://github.com/Vishal1nine/APN |
+| Local folder (developer's Mac) | `~/Desktop/Event Folder/apn-events` |
+| Live site | _Not published yet. Add the link here after hosting_ |
+| Domain | _Not set up yet_ |
+
+## 2. Technology
+
+| Part | Choice | Why |
+| --- | --- | --- |
+| Framework | Next.js 16 (App Router) with TypeScript | One project for pages and the small backend |
+| Styling | Tailwind CSS 4 | Fast, consistent styling |
+| Animation | Framer Motion | Smooth scroll reveals and gallery effects |
+| Fonts | Cormorant Garamond (headings), Outfit (body), installed from npm (`@fontsource`) | Matches the serif logo wordmark; served from the site itself |
+| Backend | Next.js API route (`src/app/api/contact/route.ts`) | Receives the enquiry form |
+| Media (planned) | Cloudinary for web-ready photos/videos; Google Drive (5 TB) as the master archive of originals | Auto-resizes and streams media quickly |
+| Email (planned) | Resend | Sends enquiries to the owner's inbox |
+| Hosting (planned) | Vercel (connected to the GitHub repo) | Publishes automatically on every push |
+
+## 3. Brand design (taken from the logo)
+
+- Background: black `#000000`
+- Brand gradient: lime `#a3d65c` → teal `#3cc7a0` → sky blue `#19b5ee`
+- Logo files: `public/logo.jpg` (original), `public/lotus.png` (transparent lotus mark used on the site)
+- Colours are defined at the top of `src/app/globals.css`. Change them there to restyle the whole site.
+
+## 4. Running the site on a computer
+
+1. Install Node.js **LTS** (v20 or higher) from nodejs.org.
+2. In Terminal, go to the project folder: `cd "$HOME/Desktop/Event Folder/apn-events"`
+3. `npm install` (first time only)
+4. `npm run dev`, then open http://localhost:3000
+5. Stop with Ctrl+C.
+
+Check a production build before publishing: `npm run build`.
+
+## 5. Where to change things
+
+| To change | Edit this file |
+| --- | --- |
+| Phone, email, WhatsApp, address | `src/lib/data.ts` → `company` |
+| Services | `src/lib/data.ts` → `services` |
+| Gallery photos and videos | `src/lib/data.ts` → `gallery` (set `src` to the image URL, `video` to a clip or YouTube/Vimeo embed URL) |
+| Stats (events delivered, years...) | `src/lib/data.ts` → `stats` |
+| Testimonials | `src/lib/data.ts` → `testimonials` |
+| Headline and hero text | `src/components/Hero.tsx` |
+| Hero background video | `src/components/Hero.tsx` (commented block, uncomment and add the clip URL) |
+| About text | `src/components/About.tsx` |
+| Enquiry form fields | `src/components/Contact.tsx` and `src/app/api/contact/route.ts` |
+| Page title / search description | `src/app/layout.tsx` |
+| Colours and fonts | `src/app/globals.css` |
+
+## 6. Project structure
+
+```
+apn-events/
+├── public/                  logo.jpg, lotus.png
+├── src/
+│   ├── app/
+│   │   ├── layout.tsx       fonts, page title, SEO
+│   │   ├── page.tsx         page order (sections)
+│   │   ├── globals.css      colours, theme
+│   │   └── api/contact/route.ts   enquiry form backend
+│   ├── components/          Navbar, Hero, Services, Gallery, About,
+│   │                        Testimonials, Contact, Footer, Reveal
+│   └── lib/data.ts          all editable content
+├── .env.example             list of settings needed for email
+├── next.config.ts           Cloudinary images allowed, Tailwind setup
+└── instructions.md          this file
+```
+
+## 7. Environment settings (secrets)
+
+Copy `.env.example` to `.env.local` and fill in. On the hosting platform, add the same values in its settings.
+
+| Name | Purpose |
+| --- | --- |
+| `RESEND_API_KEY` | Key from resend.com for sending email |
+| `CONTACT_TO_EMAIL` | Inbox that receives enquiries |
+| `CONTACT_FROM_EMAIL` | Sender address (must be verified in Resend) |
+
+Until these are set, enquiries are only printed in the server log (not emailed).
+
+## 8. Working with GitHub
+
+- Daily routine inside the project folder:
+  ```
+  git add .
+  git commit -m "describe the change"
+  git push
+  ```
+- Pushes use a GitHub personal access token (stored in the Mac's Keychain, not in the project).
+- On another computer: `git clone https://github.com/Vishal1nine/APN.git`, then `npm install` and `npm run dev`.
+
+## 9. Going live (to do)
+
+1. Create a Vercel account and import the GitHub repo.
+2. Add the environment settings from section 7.
+3. Deploy, then test the form, gallery and mobile view on the live link.
+4. Connect the company domain (buy one, then add it in Vercel's Domains settings).
+5. Record the live link and domain in section 1.
+
+## 10. Handover checklist
+
+- [ ] Replace all placeholder content (phone, email, WhatsApp, stats, testimonials, "Photo coming soon" tiles)
+- [ ] Cloudinary account created in the client's name; login given to the client
+- [ ] Resend account and sender email verified; enquiry email tested
+- [ ] Vercel project and domain registered in the client's name or transferred to them
+- [ ] GitHub repo access given to the client (Settings → Collaborators) or ownership transferred (Settings → Danger Zone → Transfer)
+- [ ] Environment settings handed over securely (not by chat or email in plain text)
+- [ ] Short walkthrough: how to add a new event to the gallery
+- [ ] Final checks: mobile view, page speed, contact form, social links
+
+## 11. Decisions made
+
+| Date | Decision | Reason |
+| --- | --- | --- |
+| 2026-12-21 | Next.js + TypeScript + Tailwind | Lightweight, one codebase, good for image-heavy sites |
+| 2026-12-21 | Cloudinary for site media; Google Drive only as the archive of originals | Drive links are unreliable for public websites (rate limits, no resizing, weak video streaming) |
+| 2026-12-21 | Design follows the logo (black, lime-teal-blue gradient, serif headings) | Brand consistency |
+| 2026-12-21 | Fonts installed from npm instead of Google Fonts | The build environment could not reach Google Fonts; this also loads faster |
+| 2026-12-22 | Code hosted on GitHub under `Vishal1nine/APN`, using a classic personal access token | Easy version history and later deployment |
+
+---
+
+## 12. Change Log
+
+Newest entries at the bottom. Use this format:
+
+```
+### YYYY-MM-DD: short title
+- What changed
+- Files touched
+- Why (if not obvious)
+```
+
+### 2026-12-21: Project created
+- Created the Next.js (TypeScript, App Router) project with Tailwind CSS 4 and Framer Motion.
+- Added brand theme from the logo in `src/app/globals.css` (colours, gradient styles).
+- Built sections: Navbar, Hero, Services, Gallery (category filter and photo/video viewer), About with stats, Testimonials, Contact form, Footer.
+- Added enquiry API route `src/app/api/contact/route.ts` (validation, spam trap, optional email through Resend).
+- Created `public/lotus.png` (transparent lotus cut from the logo) for the hero and navbar.
+- Added `src/lib/data.ts` holding all editable content (placeholder text, phone, email and gallery tiles).
+- Checked a production build and the layout on desktop and mobile.
+
+### 2026-12-22: Uploaded to GitHub
+- Created the repo `Vishal1nine/APN` and pushed the project (branch `main`).
+- Fixed a 403 push error by clearing the old saved login and using a classic token with the `repo` permission.
+
+<!-- Add new entries below this line -->
