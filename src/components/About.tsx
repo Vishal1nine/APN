@@ -16,7 +16,7 @@ export function About() {
             into something beautiful.
           </p>
           <p className="mt-4 leading-relaxed text-white/65">
-            From intimate family celebrations to large brand activations, our team handles concept, vendors,
+            From invitation-only corporate and medical events to brand activations, branch branding and exhibition stalls, our team handles concept, vendors,
             production and on-ground delivery, so you get a smooth event and a result you can be proud of.
           </p>
         </Reveal>

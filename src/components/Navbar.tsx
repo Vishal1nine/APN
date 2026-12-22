@@ -9,6 +9,7 @@ const links = [
   { href: "#about", label: "About" },
   { href: "#testimonials", label: "Clients" },
   { href: "#contact", label: "Contact" },
+  { href: "#international", label: "International Events" },
 ];
 
 export function Navbar() {
@@ -34,10 +35,10 @@ export function Navbar() {
           <span className="font-serif text-xl tracking-wide">APN Events</span>
         </a>
 
-        <ul className="hidden items-center gap-8 md:flex">
+        <ul className="hidden items-center gap-8 lg:flex">
           {links.map((l) => (
             <li key={l.href}>
-              <a href={l.href} className="text-sm text-white/70 transition hover:text-white">
+              <a href={l.href} className="whitespace-nowrap text-sm text-white/70 transition hover:text-white">
                 {l.label}
               </a>
             </li>
@@ -53,7 +54,7 @@ export function Navbar() {
         </ul>
 
         <button
-          className="flex h-10 w-10 flex-col items-center justify-center gap-1.5 md:hidden"
+          className="flex h-10 w-10 flex-col items-center justify-center gap-1.5 lg:hidden"
           aria-label="Toggle menu"
           aria-expanded={open}
           onClick={() => setOpen((v) => !v)}
@@ -65,7 +66,7 @@ export function Navbar() {
       </nav>
 
       {open && (
-        <ul className="border-t border-line bg-black/95 px-5 pb-6 pt-2 md:hidden">
+        <ul className="border-t border-line bg-black/95 px-5 pb-6 pt-2 lg:hidden">
           {links.map((l) => (
             <li key={l.href}>
               <a
