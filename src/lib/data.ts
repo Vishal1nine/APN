@@ -15,7 +15,7 @@ export const company = {
   mapsUrl: "https://www.google.com/maps/place/APN+Events+%26+Promotions/@22.6098369,88.4333148,17z/data=!3m1!4b1!4m6!3m5!1s0x3a02755f57d50b37:0x70b4a0ff8a70a806!8m2!3d22.6098369!4d88.4358897!16s%2Fg%2F11y33w44cw",
   // Business email: used by the Gmail icon and as the inbox that receives website enquiries.
   // Temporary Gmail address until the company domain email exists; update it here then.
-  email: "shawvishal75@gmail.com", // TEMPORARY test address; switch back to prashant.apnevents@gmail.com after testing
+  email: "prashant.apnevents@gmail.com",
   people: contacts.map((c) => ({
     name: c.name,
     tel: `tel:+91${c.number}`, // opens the phone's dialer

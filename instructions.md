@@ -89,7 +89,7 @@ apn-events/
 
 ## 7. Enquiry emails (Gmail) and environment settings
 
-Every enquiry from the "Send enquiry" form is emailed to `company.email` in `src/lib/data.ts` (currently shawvishal75@gmail.com, a temporary test address; the intended one is prashant.apnevents@gmail.com). The email is sent through that same Gmail account, so replying goes straight to the customer when they gave an email address.
+Every enquiry from the "Send enquiry" form is emailed to `company.email` in `src/lib/data.ts` (currently prashant.apnevents@gmail.com, temporary until the company domain is bought). The email is sent through that same Gmail account, so replying goes straight to the customer when they gave an email address.
 
 **One-time setup (about 5 minutes)**
 1. Sign in to the company Gmail account and open myaccount.google.com → Security.
@@ -238,9 +238,9 @@ Newest entries at the bottom. Use this format:
 - Added `.env.example` to the repository (it was previously ignored) and noted in `.gitignore`.
 - Files touched: `src/app/api/contact/route.ts`, `src/lib/data.ts`, `src/components/Contact.tsx`, `package.json`, `package-lock.json`, `.env.example`, `.gitignore`, `instructions.md`.
 
-### 2026-12-22: Temporary test address; honest errors while testing
-- `company.email` temporarily set to shawvishal75@gmail.com to test enquiry delivery (the Gmail icon and the enquiry inbox both use it). **Switch it back to prashant.apnevents@gmail.com after testing.**
-- While testing locally, a missing `GMAIL_APP_PASSWORD` now shows the error on the form (before, local runs showed "Thank you" without sending anything). The Terminal prints the reason.
-- Files touched: `src/lib/data.ts`, `src/app/api/contact/route.ts`, `instructions.md`.
+### 2026-12-22: Clearer errors while testing the enquiry form
+- While testing locally, a missing `GMAIL_APP_PASSWORD` now shows the error on the form (before, local runs showed "Thank you" without sending anything). The Terminal running `npm run dev` prints the reason.
+- The enquiry email address stays prashant.apnevents@gmail.com. A test address was tried and reverted before release.
+- Files touched: `src/app/api/contact/route.ts`, `instructions.md`.
 
 <!-- Add new entries below this line -->
