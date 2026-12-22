@@ -57,7 +57,9 @@ Check a production build before publishing: `npm run build`.
 | Stats (events delivered, years...) | `src/lib/data.ts` → `stats` |
 | Testimonials | `src/lib/data.ts` → `testimonials` |
 | Headline and hero text | `src/components/Hero.tsx` |
-| Hero background video | `src/components/Hero.tsx` (commented block, uncomment and add the clip URL) |
+| Hero background slideshow photos | `src/lib/data.ts` → `heroSlides` (put photos in `public/hero/` and set `src: "/hero/1.jpg"`, or use a Cloudinary URL). Add or remove slides freely; they change every 5.5 seconds |
+| International Events section text | `src/lib/data.ts` → `international` |
+| Top bar links | `src/components/Navbar.tsx` → `links` |
 | About text | `src/components/About.tsx` |
 | Enquiry form fields | `src/components/Contact.tsx` and `src/app/api/contact/route.ts` |
 | Page title / search description | `src/app/layout.tsx` |
@@ -75,7 +77,8 @@ apn-events/
 │   │   ├── globals.css      colours, theme
 │   │   └── api/contact/route.ts   enquiry form backend
 │   ├── components/          Navbar, Hero, Services, Gallery, About,
-│   │                        Testimonials, Contact, Footer, Reveal
+│   │                        HeroSlideshow, Testimonials, Contact,
+│   │                        International, Footer, Reveal
 │   └── lib/data.ts          all editable content
 ├── .env.example             list of settings needed for email
 ├── next.config.ts           Cloudinary images allowed, Tailwind setup
@@ -116,6 +119,7 @@ Until these are set, enquiries are only printed in the server log (not emailed).
 ## 10. Handover checklist
 
 - [ ] Replace all placeholder content (phone, email, WhatsApp, stats, testimonials, "Photo coming soon" tiles)
+- [ ] Add the real hero slideshow photos (`heroSlides`) and confirm the International Events text with the client
 - [ ] Cloudinary account created in the client's name; login given to the client
 - [ ] Resend account and sender email verified; enquiry email tested
 - [ ] Vercel project and domain registered in the client's name or transferred to them
@@ -168,5 +172,14 @@ Newest entries at the bottom. Use this format:
   4. Exhibition Stalls
 - File touched: `src/lib/data.ts` (`services`).
 - Note: other parts of the site (hero text, gallery categories, enquiry form options, About text) still mention weddings and need aligning with these services.
+
+### 2026-12-22: Weddings removed, service names, hero slideshow, International Events
+- Card names set as requested by the owner: **Events**, **Activations & Promotions**, **Branding**, **Exhibitions** (this rename was missed in the first pull request and is included here).
+- Removed every mention of weddings: hero text, gallery categories and sample tiles, enquiry form options, About text and a testimonial label. Gallery filters now match the four services.
+- Hero headline now ends with a full stop: "We create moments people remember."
+- Replaced the lotus logo in the hero with a full-screen **photo slideshow** (new `HeroSlideshow.tsx`). Photos are listed in `heroSlides` in `src/lib/data.ts`. Placeholder colour slides show until real photos are added. The logo stays in the top bar.
+- Added a new **International Events** section at the end of the page (new `International.tsx`) and an "International Events" link in the top bar. Enquiry form has a new "International event" option. The wording is placeholder text and needs confirming with the client.
+- Top bar switches to the menu button below 1024px wide so the extra link fits on tablets.
+- Files touched: `src/lib/data.ts`, `src/components/Hero.tsx`, `HeroSlideshow.tsx` (new), `International.tsx` (new), `Navbar.tsx`, `Contact.tsx`, `About.tsx`, `src/app/page.tsx`, `instructions.md`.
 
 <!-- Add new entries below this line -->

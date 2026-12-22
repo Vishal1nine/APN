@@ -11,7 +11,7 @@ export const company = {
 
 export const services = [
   {
-    title: "Corporate & Medical Events",
+    title: "Events",
     text: "Invitation-only conferences, product launches, medical symposiums and gala dinners, hosted in premium 5-star hotels and venues. We manage the guest list, venue, stage, hospitality and flow so your audience gets a seamless, polished experience.",
   },
   {
@@ -19,23 +19,23 @@ export const services = [
     text: "Bring your product to the people. We run on-ground brand activations and promotions in malls, retail spaces and busy public areas, with trained promoters, engaging set-ups and live customer interaction that turn footfall into awareness.",
   },
   {
-    title: "Branch & Space Branding",
+    title: "Branding",
     text: "Complete branding solutions for banks and corporate offices. From signage and wall graphics to interiors and display elements, we transform a branch into a consistent, professional reflection of your brand.",
   },
   {
-    title: "Exhibition Stalls",
+    title: "Exhibitions",
     text: "Custom-designed and fabricated stalls for trade shows and exhibitions, from fashion and clothing expos to heavy vehicle and industrial fairs. Eye-catching, sturdy and visitor-friendly stands that make your brand stand out on the floor.",
   },
 ];
 
-export type Category = "Weddings" | "Corporate" | "Activations" | "Promotions";
+export type Category = "Events" | "Activations & Promotions" | "Branding" | "Exhibitions";
 
 export const categories: ("All" | Category)[] = [
   "All",
-  "Weddings",
-  "Corporate",
-  "Activations",
-  "Promotions",
+  "Events",
+  "Activations & Promotions",
+  "Branding",
+  "Exhibitions",
 ];
 
 export type GalleryItem = {
@@ -51,16 +51,37 @@ export type GalleryItem = {
 };
 
 export const gallery: GalleryItem[] = [
-  { id: 1, title: "Grand Wedding Evening", category: "Weddings", type: "image", tall: true },
-  { id: 2, title: "Product Launch Night", category: "Corporate", type: "video" },
-  { id: 3, title: "Mall Roadshow", category: "Activations", type: "image" },
-  { id: 4, title: "Annual Conference", category: "Corporate", type: "image", tall: true },
-  { id: 5, title: "Brand Sampling Drive", category: "Promotions", type: "image" },
-  { id: 6, title: "Sangeet Night", category: "Weddings", type: "video", tall: true },
-  { id: 7, title: "Pop-up Experience", category: "Activations", type: "image" },
-  { id: 8, title: "Retail Promotion Week", category: "Promotions", type: "image" },
-  { id: 9, title: "Award Ceremony", category: "Corporate", type: "image" },
+  { id: 1, title: "Corporate Conference", category: "Events", type: "image", tall: true },
+  { id: 2, title: "Product Launch Night", category: "Events", type: "video" },
+  { id: 3, title: "Mall Roadshow", category: "Activations & Promotions", type: "image" },
+  { id: 4, title: "Medical Symposium", category: "Events", type: "image", tall: true },
+  { id: 5, title: "Bank Branch Branding", category: "Branding", type: "image" },
+  { id: 6, title: "Brand Sampling Drive", category: "Activations & Promotions", type: "video", tall: true },
+  { id: 7, title: "Corporate Office Branding", category: "Branding", type: "image" },
+  { id: 8, title: "Auto Expo Stall", category: "Exhibitions", type: "image" },
+  { id: 9, title: "Fashion Expo Stall", category: "Exhibitions", type: "image" },
 ];
+
+// Hero slideshow. Put photos in `public/hero/` (e.g. /hero/1.jpg) or use Cloudinary URLs.
+// Slides without `src` show a brand-coloured placeholder. Use wide (landscape) photos, about 1920px wide.
+export type HeroSlide = { src?: string; alt: string };
+
+export const heroSlides: HeroSlide[] = [
+  { alt: "Corporate event in a 5-star hotel" },
+  { alt: "Brand activation at a mall" },
+  { alt: "Bank branch branding" },
+  { alt: "Exhibition stall" },
+];
+
+export const international = {
+  title: "International Events",
+  text: "Our work does not stop at the border. We plan and run events outside India, handling venues, vendors, travel, logistics and on-ground management so your international audience gets the same polished experience.",
+  points: [
+    { title: "Venue & vendor sourcing", text: "Trusted partners and venues in the destination, negotiated and managed for you." },
+    { title: "Travel & logistics", text: "Guest travel, stays, transfers, shipping and permits coordinated end to end." },
+    { title: "On-ground delivery", text: "Our team on site to run the event from set-up to wrap-up." },
+  ],
+};
 
 export const stats = [
   { value: "500+", label: "Events delivered" },
@@ -74,7 +95,7 @@ export const testimonials = [
     quote:
       "The team handled everything calmly and the event looked even better than we imagined. Our guests are still talking about it.",
     name: "Client name",
-    role: "Wedding client",
+    role: "Event client",
   },
   {
     quote:

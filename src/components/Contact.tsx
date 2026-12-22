@@ -91,10 +91,11 @@ export function Contact() {
                   <option value="" disabled>
                     Type of event
                   </option>
-                  <option>Wedding</option>
-                  <option>Corporate event</option>
-                  <option>Brand activation</option>
-                  <option>Promotion</option>
+                  <option>Events</option>
+                  <option>Activations &amp; Promotions</option>
+                  <option>Branding</option>
+                  <option>Exhibitions</option>
+                  <option>International event</option>
                   <option>Other</option>
                 </select>
               </label>
