@@ -51,7 +51,7 @@ Check a production build before publishing: `npm run build`.
 
 | To change | Edit this file |
 | --- | --- |
-| Phone numbers (call and WhatsApp links are created from these), address | `src/lib/data.ts` → `phoneNumbers` and `company` |
+| Contact people (name and phone; call and WhatsApp links are created from these), address, business email | `src/lib/data.ts` → `contacts` and `company` (`email` turns the Gmail icon on) |
 | Instagram, Facebook, Google Business icons and links | `src/lib/data.ts` → `socials` (paste the Google Business page link into the empty `href` and the icon becomes clickable) |
 | Services | `src/lib/data.ts` → `services` |
 | Gallery photos and videos | `src/lib/data.ts` → `gallery` (set `src` to the image URL, `video` to a clip or YouTube/Vimeo embed URL) |
@@ -121,6 +121,7 @@ Until these are set, enquiries are only printed in the server log (not emailed).
 
 - [ ] Replace all placeholder content (stats, testimonials, "Photo coming soon" tiles)
 - [ ] Add the Google Business Profile link in `socials` once the page is created
+- [ ] Add the business email address in `company.email` (data.ts) so the Gmail icon works
 - [ ] Add the real hero slideshow photos (`heroSlides`) and confirm the International Events text with the client
 - [ ] Cloudinary account created in the client's name; login given to the client
 - [ ] Resend account and sender email verified; enquiry email tested
@@ -191,5 +192,10 @@ Newest entries at the bottom. Use this format:
 - Added icon-only links under "Follow us": Instagram (instagram.com/apn_events), Facebook (iDoEventsEntertainment page) and a Google icon. The Google Business link is not set yet, so the icon is shown dimmed and does nothing until a link is added in `socials`.
 - Removed the placeholder email address from the contact card (it was a made-up address). Enquiry emails still depend on the settings in section 7.
 - Files touched: `src/lib/data.ts`, `src/components/Contact.tsx`, `src/components/icons.tsx` (new), `instructions.md`.
+
+### 2026-12-22: Contact cards show owner names; Gmail icon added
+- Phone numbers are no longer shown on the page. Each card now shows only the owner's name (no job title) instead: **Prashant Mishra** (+91 79803 64691) and **Nawab Ali** (+91 70032 09939). The call and WhatsApp buttons work as before.
+- Added a Gmail icon in the icon row (renamed "Connect with us"). It opens the visitor's email app with a new message to the company address ready to send (`mailto:`). Until `company.email` is filled in `src/lib/data.ts` the icon is dimmed and does nothing.
+- Files touched: `src/lib/data.ts`, `src/components/Contact.tsx`, `src/components/icons.tsx`, `instructions.md`.
 
 <!-- Add new entries below this line -->

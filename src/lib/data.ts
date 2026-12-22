@@ -1,16 +1,22 @@
 // All editable site content lives here. Later this can be replaced by a CMS (e.g. Sanity).
 
-// Phone numbers (10 digits, India). Each one gets a tap-to-call link and a WhatsApp chat link.
-const phoneNumbers = ["7980364691", "7003209939"];
+// Contact people (10-digit Indian numbers). Each gets a tap-to-call link and a WhatsApp chat link.
+// Only the name is shown on the site; the number is used inside the links.
+const contacts = [
+  { name: "Prashant Mishra", number: "7980364691" },
+  { name: "Nawab Ali", number: "7003209939" },
+];
 
 export const company = {
   name: "APN Events & Promotions",
   tagline: "Events | Activations | Promotions",
   address: "Kolkata, West Bengal",
-  phones: phoneNumbers.map((n) => ({
-    display: `+91 ${n.slice(0, 5)} ${n.slice(5)}`,
-    tel: `tel:+91${n}`, // opens the phone's dialer
-    whatsapp: `https://wa.me/91${n}?text=${encodeURIComponent("Hi APN Events, I would like to discuss an event.")}`,
+  // Business email. While empty, the email icon is dimmed and does nothing. Add the address to turn it on.
+  email: "",
+  people: contacts.map((c) => ({
+    name: c.name,
+    tel: `tel:+91${c.number}`, // opens the phone's dialer
+    whatsapp: `https://wa.me/91${c.number}?text=${encodeURIComponent("Hi APN Events, I would like to discuss an event.")}`,
   })),
 };
 
