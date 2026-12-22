@@ -183,7 +183,7 @@ export function Contact() {
             <p role="status" aria-live="polite" className="min-h-6 text-center text-sm">
               {status === "sent" && <span className="text-teal">Thank you! We will contact you shortly.</span>}
               {status === "error" && (
-                <span className="text-red-400">Something went wrong. Please call or WhatsApp us instead.</span>
+                <span className="text-red-400">Sorry, your enquiry could not be sent. Please call or WhatsApp us instead.</span>
               )}
             </p>
           </form>

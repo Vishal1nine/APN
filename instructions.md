@@ -87,17 +87,27 @@ apn-events/
 └── instructions.md          this file
 ```
 
-## 7. Environment settings (secrets)
+## 7. Enquiry emails (Resend) and environment settings
 
-Copy `.env.example` to `.env.local` and fill in. On the hosting platform, add the same values in its settings.
+Every enquiry from the "Send enquiry" form is emailed to `company.email` in `src/lib/data.ts` (currently prashantmishra.apnevents@gmail.com). Replying to that email goes straight to the customer if they gave an email address.
+
+**One-time setup**
+1. Create a free account at resend.com. **Sign up with the same Gmail address that should receive enquiries** (the test sender can only deliver to the account owner's email).
+2. In Resend: API Keys → Create API Key → copy it.
+3. Add it as `RESEND_API_KEY`:
+   - On a computer for testing: copy `.env.example` to `.env.local` and paste the key after `RESEND_API_KEY=`.
+   - On the live site: Vercel → Project → Settings → Environment Variables → add `RESEND_API_KEY`, then redeploy.
+4. Send a test enquiry from the site and check the Gmail inbox (and the Spam folder the first time).
 
 | Name | Purpose |
 | --- | --- |
-| `RESEND_API_KEY` | Key from resend.com for sending email |
-| `CONTACT_TO_EMAIL` | Inbox that receives enquiries |
-| `CONTACT_FROM_EMAIL` | Sender address (must be verified in Resend) |
+| `RESEND_API_KEY` | Required. Without it, enquiries are NOT delivered and the visitor sees an error message asking them to call or WhatsApp |
+| `CONTACT_TO_EMAIL` | Optional. Overrides the inbox (default: `company.email`) |
+| `CONTACT_FROM_EMAIL` | Optional. Sender shown on the email (default: Resend's test sender `onboarding@resend.dev`) |
 
-Until these are set, enquiries are only printed in the server log (not emailed).
+**When the company domain is bought:** verify the domain in Resend (add the DNS records it shows), set `CONTACT_FROM_EMAIL` to an address on that domain, and change `company.email` in `src/lib/data.ts` to the new company address.
+
+**Local testing:** with `npm run dev` and no key, enquiries are only printed in the Terminal. On the live site a missing key is reported as an error, never as success.
 
 ## 8. Working with GitHub
 
@@ -113,7 +123,7 @@ Until these are set, enquiries are only printed in the server log (not emailed).
 ## 9. Going live (to do)
 
 1. Create a Vercel account and import the GitHub repo.
-2. Add the environment settings from section 7.
+2. Add the environment setting from section 7 (`RESEND_API_KEY`).
 3. Deploy, then test the form, gallery and mobile view on the live link.
 4. Connect the company domain (buy one, then add it in Vercel's Domains settings).
 5. Record the live link and domain in section 1.
@@ -124,7 +134,8 @@ Until these are set, enquiries are only printed in the server log (not emailed).
 - [ ] Add the business email address in `company.email` (data.ts) so the Gmail icon works
 - [ ] Add the real hero slideshow photos (`heroSlides`) and confirm the International Events text with the client
 - [ ] Cloudinary account created in the client's name; login given to the client
-- [ ] Resend account and sender email verified; enquiry email tested
+- [ ] Resend account in the client's name, domain verified, enquiry email tested (section 7)
+- [ ] Replace the temporary Gmail address in `company.email` with the company domain email
 - [ ] Vercel project and domain registered in the client's name or transferred to them
 - [ ] GitHub repo access given to the client (Settings → Collaborators) or ownership transferred (Settings → Danger Zone → Transfer)
 - [ ] Environment settings handed over securely (not by chat or email in plain text)
@@ -215,5 +226,13 @@ Newest entries at the bottom. Use this format:
 - Removed the "View on Google Maps" text link. The Google Maps link is now only on the map pin icon in the "Connect with us" row.
 - The About text keeps the short form "Kolkata, West Bengal" (new `company.city` field).
 - Files touched: `src/lib/data.ts`, `src/components/Contact.tsx`, `src/components/About.tsx`, `instructions.md`.
+
+### 2026-12-22: Enquiries are emailed to the company
+- `company.email` set to prashantmishra.apnevents@gmail.com (temporary until the company domain is bought). The Gmail icon in the Contact section now opens a new email to this address.
+- The enquiry form now emails every enquiry (name, phone, email, event type, date, message) to this address through Resend. Replying goes to the customer when they gave an email.
+- If email delivery is not set up, the live site no longer shows a false "Thank you": the visitor sees an error asking them to call or WhatsApp. (Before, the enquiry was only written to a log.)
+- Setup steps for the Resend key are in section 7. The key itself is not in the code and must be added by the account owner.
+- Added `.env.example` to the repository (it was previously ignored) and noted in `.gitignore`.
+- Files touched: `src/app/api/contact/route.ts`, `src/lib/data.ts`, `src/components/Contact.tsx`, `.env.example`, `.gitignore`, `instructions.md`.
 
 <!-- Add new entries below this line -->
