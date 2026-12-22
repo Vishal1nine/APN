@@ -51,7 +51,8 @@ Check a production build before publishing: `npm run build`.
 
 | To change | Edit this file |
 | --- | --- |
-| Phone, email, WhatsApp, address | `src/lib/data.ts` → `company` |
+| Phone numbers (call and WhatsApp links are created from these), address | `src/lib/data.ts` → `phoneNumbers` and `company` |
+| Instagram, Facebook, Google Business icons and links | `src/lib/data.ts` → `socials` (paste the Google Business page link into the empty `href` and the icon becomes clickable) |
 | Services | `src/lib/data.ts` → `services` |
 | Gallery photos and videos | `src/lib/data.ts` → `gallery` (set `src` to the image URL, `video` to a clip or YouTube/Vimeo embed URL) |
 | Stats (events delivered, years...) | `src/lib/data.ts` → `stats` |
@@ -78,7 +79,7 @@ apn-events/
 │   │   └── api/contact/route.ts   enquiry form backend
 │   ├── components/          Navbar, Hero, Services, Gallery, About,
 │   │                        HeroSlideshow, Testimonials, Contact,
-│   │                        International, Footer, Reveal
+│   │                        International, Footer, Reveal, icons
 │   └── lib/data.ts          all editable content
 ├── .env.example             list of settings needed for email
 ├── next.config.ts           Cloudinary images allowed, Tailwind setup
@@ -118,7 +119,8 @@ Until these are set, enquiries are only printed in the server log (not emailed).
 
 ## 10. Handover checklist
 
-- [ ] Replace all placeholder content (phone, email, WhatsApp, stats, testimonials, "Photo coming soon" tiles)
+- [ ] Replace all placeholder content (stats, testimonials, "Photo coming soon" tiles)
+- [ ] Add the Google Business Profile link in `socials` once the page is created
 - [ ] Add the real hero slideshow photos (`heroSlides`) and confirm the International Events text with the client
 - [ ] Cloudinary account created in the client's name; login given to the client
 - [ ] Resend account and sender email verified; enquiry email tested
@@ -181,5 +183,13 @@ Newest entries at the bottom. Use this format:
 - Added a new **International Events** section at the end of the page (new `International.tsx`) and an "International Events" link in the top bar. Enquiry form has a new "International event" option. The wording is placeholder text and needs confirming with the client.
 - Top bar switches to the menu button below 1024px wide so the extra link fits on tablets.
 - Files touched: `src/lib/data.ts`, `src/components/Hero.tsx`, `HeroSlideshow.tsx` (new), `International.tsx` (new), `Navbar.tsx`, `Contact.tsx`, `About.tsx`, `src/app/page.tsx`, `instructions.md`.
+
+### 2026-12-22: Contact section: call, WhatsApp and social links
+- Added the two real phone numbers: +91 79803 64691 and +91 70032 09939.
+- Tapping a number or its call button opens the phone's dialer ready to call (`tel:` links). On a computer without calling, the browser asks which app to use.
+- Each number also has a WhatsApp button that opens a chat with a ready message ("Hi APN Events, I would like to discuss an event.").
+- Added icon-only links under "Follow us": Instagram (instagram.com/apn_events), Facebook (iDoEventsEntertainment page) and a Google icon. The Google Business link is not set yet, so the icon is shown dimmed and does nothing until a link is added in `socials`.
+- Removed the placeholder email address from the contact card (it was a made-up address). Enquiry emails still depend on the settings in section 7.
+- Files touched: `src/lib/data.ts`, `src/components/Contact.tsx`, `src/components/icons.tsx` (new), `instructions.md`.
 
 <!-- Add new entries below this line -->

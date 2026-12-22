@@ -1,7 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { company } from "@/lib/data";
+import { company, socials } from "@/lib/data";
+import { FacebookIcon, GoogleIcon, InstagramIcon, PhoneIcon, WhatsAppIcon } from "./icons";
 import { Reveal, SectionHeading } from "./Reveal";
 
 type Status = "idle" | "sending" | "sent" | "error";
@@ -40,31 +41,74 @@ export function Contact() {
       />
       <div className="grid gap-10 lg:grid-cols-5">
         <Reveal className="lg:col-span-2">
-          <div className="space-y-6 rounded-2xl border border-line bg-card p-8">
+          <div className="space-y-7 rounded-2xl border border-line bg-card p-8">
             <div>
-              <p className="text-xs uppercase tracking-widest text-white/40">Call</p>
-              <a href={`tel:${company.phone.replace(/\s/g, "")}`} className="text-lg hover:text-teal">
-                {company.phone}
-              </a>
+              <p className="text-xs uppercase tracking-widest text-white/40">Call or WhatsApp us</p>
+              <ul className="mt-3 space-y-3">
+                {company.phones.map((ph) => (
+                  <li key={ph.tel} className="flex items-center justify-between gap-3 rounded-xl border border-line bg-black/30 p-3 pl-4">
+                    <a href={ph.tel} className="text-lg tracking-wide hover:text-teal" aria-label={`Call ${ph.display}`}>
+                      {ph.display}
+                    </a>
+                    <span className="flex gap-2">
+                      <a
+                        href={ph.tel}
+                        aria-label={`Call ${ph.display}`}
+                        title="Call"
+                        className="bg-brand flex h-11 w-11 items-center justify-center rounded-full text-black transition hover:scale-105"
+                      >
+                        <PhoneIcon className="h-5 w-5" />
+                      </a>
+                      <a
+                        href={ph.whatsapp}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`Chat with us on WhatsApp at ${ph.display}`}
+                        title="WhatsApp"
+                        className="border-brand flex h-11 w-11 items-center justify-center rounded-full text-teal transition hover:scale-105"
+                      >
+                        <WhatsAppIcon className="h-5 w-5" />
+                      </a>
+                    </span>
+                  </li>
+                ))}
+              </ul>
             </div>
-            <div>
-              <p className="text-xs uppercase tracking-widest text-white/40">Email</p>
-              <a href={`mailto:${company.email}`} className="text-lg hover:text-teal">
-                {company.email}
-              </a>
-            </div>
+
             <div>
               <p className="text-xs uppercase tracking-widest text-white/40">Based in</p>
               <p className="text-lg">{company.address}</p>
             </div>
-            <a
-              href={`https://wa.me/${company.whatsapp}?text=${encodeURIComponent("Hi APN Events, I would like to discuss an event.")}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="bg-brand block rounded-full px-6 py-3 text-center font-semibold text-black transition hover:opacity-90"
-            >
-              Chat on WhatsApp
-            </a>
+
+            <div>
+              <p className="text-xs uppercase tracking-widest text-white/40">Follow us</p>
+              <ul className="mt-3 flex gap-3">
+                {socials.map((s) => {
+                  const Icon = s.id === "instagram" ? InstagramIcon : s.id === "facebook" ? FacebookIcon : GoogleIcon;
+                  const base = "flex h-12 w-12 items-center justify-center rounded-full border border-line";
+                  return (
+                    <li key={s.id}>
+                      {s.href ? (
+                        <a
+                          href={s.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label={s.name}
+                          title={s.name}
+                          className={`${base} text-white/80 transition hover:border-teal hover:text-teal`}
+                        >
+                          <Icon className="h-5 w-5" />
+                        </a>
+                      ) : (
+                        <span aria-label={`${s.name} (coming soon)`} title={`${s.name} (coming soon)`} className={`${base} text-white/30`}>
+                          <Icon className="h-5 w-5" />
+                        </span>
+                      )}
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
           </div>
         </Reveal>
 
