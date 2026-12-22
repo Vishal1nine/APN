@@ -47,10 +47,7 @@ export function Contact() {
               <ul className="mt-3 space-y-3">
                 {company.people.map((ph) => (
                   <li key={ph.tel} className="flex items-center justify-between gap-3 rounded-xl border border-line bg-black/30 p-3 pl-4">
-                    <div>
-                      <p className="font-serif text-xl leading-tight">{ph.name}</p>
-                      <p className="text-xs uppercase tracking-widest text-white/40">Owner</p>
-                    </div>
+                    <p className="font-serif text-xl leading-tight">{ph.name}</p>
                     <span className="flex gap-2">
                       <a
                         href={ph.tel}

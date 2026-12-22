@@ -194,7 +194,7 @@ Newest entries at the bottom. Use this format:
 - Files touched: `src/lib/data.ts`, `src/components/Contact.tsx`, `src/components/icons.tsx` (new), `instructions.md`.
 
 ### 2026-12-22: Contact cards show owner names; Gmail icon added
-- Phone numbers are no longer shown on the page. Each card now shows the owner's name instead: **Prashant Mishra** (+91 79803 64691) and **Nawab Ali** (+91 70032 09939). The call and WhatsApp buttons work as before.
+- Phone numbers are no longer shown on the page. Each card now shows only the owner's name (no job title) instead: **Prashant Mishra** (+91 79803 64691) and **Nawab Ali** (+91 70032 09939). The call and WhatsApp buttons work as before.
 - Added a Gmail icon in the icon row (renamed "Connect with us"). It opens the visitor's email app with a new message to the company address ready to send (`mailto:`). Until `company.email` is filled in `src/lib/data.ts` the icon is dimmed and does nothing.
 - Files touched: `src/lib/data.ts`, `src/components/Contact.tsx`, `src/components/icons.tsx`, `instructions.md`.
 
