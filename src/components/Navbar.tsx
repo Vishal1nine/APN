@@ -32,10 +32,10 @@ export function Navbar() {
       <nav className="mx-auto flex h-16 max-w-7xl items-center justify-between px-5 sm:px-8">
         <a href="#top" className="flex items-center gap-3" aria-label="APN Events & Promotions, home">
           <Image src="/lotus.png" alt="" width={80} height={80} className="h-10 w-10" />
-          <span className="font-serif text-xl tracking-wide">APN Events</span>
+          <span className="font-serif text-base tracking-wide sm:text-xl">APN Events &amp; Promotions</span>
         </a>
 
-        <ul className="hidden items-center gap-8 lg:flex">
+        <ul className="hidden items-center gap-8 xl:flex">
           {links.map((l) => (
             <li key={l.href}>
               <a href={l.href} className="whitespace-nowrap text-sm text-white/70 transition hover:text-white">
@@ -54,7 +54,7 @@ export function Navbar() {
         </ul>
 
         <button
-          className="flex h-10 w-10 flex-col items-center justify-center gap-1.5 lg:hidden"
+          className="flex h-10 w-10 flex-col items-center justify-center gap-1.5 xl:hidden"
           aria-label="Toggle menu"
           aria-expanded={open}
           onClick={() => setOpen((v) => !v)}
@@ -66,7 +66,7 @@ export function Navbar() {
       </nav>
 
       {open && (
-        <ul className="border-t border-line bg-black/95 px-5 pb-6 pt-2 lg:hidden">
+        <ul className="border-t border-line bg-black/95 px-5 pb-6 pt-2 xl:hidden">
           {links.map((l) => (
             <li key={l.href}>
               <a

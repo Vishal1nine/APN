@@ -182,7 +182,7 @@ Newest entries at the bottom. Use this format:
 - Hero headline now ends with a full stop: "We create moments people remember."
 - Replaced the lotus logo in the hero with a full-screen **photo slideshow** (new `HeroSlideshow.tsx`). Photos are listed in `heroSlides` in `src/lib/data.ts`. Placeholder colour slides show until real photos are added. The logo stays in the top bar.
 - Added a new **International Events** section at the end of the page (new `International.tsx`) and an "International Events" link in the top bar. Enquiry form has a new "International event" option. The wording is placeholder text and needs confirming with the client.
-- Top bar switches to the menu button below 1024px wide so the extra link fits on tablets.
+- Top bar switches to the menu button below 1024px wide so the extra link fits on tablets (changed to 1280px on 2026-12-22, see below).
 - Files touched: `src/lib/data.ts`, `src/components/Hero.tsx`, `HeroSlideshow.tsx` (new), `International.tsx` (new), `Navbar.tsx`, `Contact.tsx`, `About.tsx`, `src/app/page.tsx`, `instructions.md`.
 
 ### 2026-12-22: Contact section: call, WhatsApp and social links
@@ -197,5 +197,11 @@ Newest entries at the bottom. Use this format:
 - Phone numbers are no longer shown on the page. Each card now shows only the owner's name (no job title) instead: **Prashant Mishra** (+91 79803 64691) and **Nawab Ali** (+91 70032 09939). The call and WhatsApp buttons work as before.
 - Added a Gmail icon in the icon row (renamed "Connect with us"). It opens the visitor's email app with a new message to the company address ready to send (`mailto:`). Until `company.email` is filled in `src/lib/data.ts` the icon is dimmed and does nothing.
 - Files touched: `src/lib/data.ts`, `src/components/Contact.tsx`, `src/components/icons.tsx`, `instructions.md`.
+
+### 2026-12-22: Full company name in the top bar; contact label
+- Top bar now shows the full name "APN Events & Promotions" next to the logo (slightly smaller text on phones so it stays on one line).
+- Because the name is longer, the menu button now appears below 1280px wide (was 1024px). Wider screens show the full link bar.
+- Contact card label changed from "Call or WhatsApp us" to "Talk to our team".
+- Files touched: `src/components/Navbar.tsx`, `src/components/Contact.tsx`, `instructions.md`.
 
 <!-- Add new entries below this line -->
