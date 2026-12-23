@@ -109,7 +109,7 @@ export const gallery: GalleryItem[] = [
   { id: 39, title: "Vivanta Hotel Seminar Stage Set-Up", category: "Events", type: "image", src: "/gallery/events/vivanta-hotel-seminar-stage.jpg", width: 1600, height: 900 },
   { id: 40, title: "Vivanta Hotel Seminar Hall, Cabaret Seating", category: "Events", type: "image", src: "/gallery/events/vivanta-hotel-seminar-hall-cabaret-seating.jpg", width: 1280, height: 963 },
   { id: 41, title: "Dr. Reddy's Neurocare Power Play Meet", category: "Events", type: "image", src: "/gallery/events/dr-reddys-neurocare-power-play-meet.jpg", width: 2000, height: 1125 },
-  { id: 42, title: "Power Play: Play to Win Sales Meet", category: "Events", type: "image", src: "/gallery/events/power-play-play-to-win-sales-meet.jpg", width: 2000, height: 1233 },
+  { id: 42, title: "Power Play: Play to Win Sales Meet", category: "Events", type: "image", src: "/gallery/events/power-play-play-to-win-sales-meet.jpg", width: 2000, height: 1123 },
   { id: 43, title: "Banquet Hall Round-Table Layout with Stage Lighting", category: "Events", type: "image", src: "/gallery/events/banquet-hall-round-table-stage-lighting.jpg", width: 2000, height: 1125 },
   { id: 25, title: "Indchemie Health Specialities Exhibition Stall", category: "Exhibitions", type: "image", src: "/gallery/exhibitions/indchemie-health-specialities-stall.jpg", width: 1500, height: 2000 },
   { id: 26, title: "Macleods Osteva Exhibition Stall", category: "Exhibitions", type: "image", src: "/gallery/exhibitions/macleods-osteva-stall.jpg", width: 2000, height: 1500 },
