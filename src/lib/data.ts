@@ -73,16 +73,25 @@ export type GalleryItem = {
   src?: string;
   // For videos: a short muted clip URL (Cloudinary) or a YouTube/Vimeo embed URL
   video?: string;
-  tall?: boolean;
+  tall?: boolean; // only used for placeholders without a photo
+  // Real photos: pixel size of the saved file (gives each tile its true shape) and which part to keep when cropped.
+  width?: number;
+  height?: number;
+  focus?: string; // CSS object-position, e.g. "center 40%"
 };
 
+// To add a photo: save it in public/gallery/<category>/ (about 2000px on the long side, JPEG), then add a line here
+// with src, width and height (see instructions.md). Items without `src` show a "Photo coming soon" tile.
 export const gallery: GalleryItem[] = [
+  { id: 10, title: "Tata Yodha Mobile Promotion Van", category: "Activations & Promotions", type: "image", src: "/gallery/activations-promotions/tata-yodha-promo-van.jpg", width: 1280, height: 721 },
+  { id: 11, title: "Samsung Galaxy A Roadshow Truck", category: "Activations & Promotions", type: "image", src: "/gallery/activations-promotions/samsung-roadshow-truck.jpg", width: 1024, height: 768 },
+  { id: 12, title: "Airtel Women's Day Stage Décor", category: "Activations & Promotions", type: "image", src: "/gallery/activations-promotions/airtel-womens-day-stage.jpg", width: 2000, height: 900 },
+  { id: 13, title: "La Soirée: Arabian Opulence Evening", category: "Activations & Promotions", type: "image", src: "/gallery/activations-promotions/la-soiree-arabian-opulence.jpg", width: 900, height: 2000, focus: "center 40%" },
+  { id: 14, title: "Airtel Durga Puja Backdrop", category: "Activations & Promotions", type: "image", src: "/gallery/activations-promotions/airtel-durga-puja-backdrop.jpg", width: 2000, height: 900 },
   { id: 1, title: "Corporate Conference", category: "Events", type: "image", tall: true },
   { id: 2, title: "Product Launch Night", category: "Events", type: "video" },
-  { id: 3, title: "Mall Roadshow", category: "Activations & Promotions", type: "image" },
   { id: 4, title: "Medical Symposium", category: "Events", type: "image", tall: true },
   { id: 5, title: "Bank Branch Branding", category: "Branding", type: "image" },
-  { id: 6, title: "Brand Sampling Drive", category: "Activations & Promotions", type: "video", tall: true },
   { id: 7, title: "Corporate Office Branding", category: "Branding", type: "image" },
   { id: 8, title: "Auto Expo Stall", category: "Exhibitions", type: "image" },
   { id: 9, title: "Fashion Expo Stall", category: "Exhibitions", type: "image" },

@@ -55,7 +55,7 @@ Check a production build before publishing: `npm run build`.
 | Instagram, Facebook, Google Maps icons and links | `src/lib/data.ts` → `socials` |
 | Full address (Contact section), short city name (About text), Google Maps link | `src/lib/data.ts` → `company.address`, `company.city`, `company.mapsUrl` |
 | Services | `src/lib/data.ts` → `services` |
-| Gallery photos and videos | `src/lib/data.ts` → `gallery` (set `src` to the image URL, `video` to a clip or YouTube/Vimeo embed URL) |
+| Gallery photos and videos | `src/lib/data.ts` → `gallery`. For a photo: save it in `public/gallery/<category-folder>/` (JPEG, about 2000px on the long side) and add a line with `src: "/gallery/<category-folder>/<file>.jpg"`, `width`, `height` (the saved file's size in pixels), and `focus` if a tall photo needs a different part shown in the tile. For a video: set `video` to a short clip URL or a YouTube/Vimeo embed URL |
 | Stats (events delivered, years...) | `src/lib/data.ts` → `stats` |
 | Testimonials | `src/lib/data.ts` → `testimonials` |
 | Headline and hero text | `src/components/Hero.tsx` |
@@ -246,5 +246,12 @@ Newest entries at the bottom. Use this format:
 ### 2026-12-22: New phone number for Prashant Mishra
 - Prashant Mishra's number is now +91 76870 85255 (was +91 79803 64691). The call button and the WhatsApp chat link both use the new number. Nawab Ali's number is unchanged.
 - File touched: `src/lib/data.ts` (`contacts`).
+
+### 2026-12-23: First real photos in the gallery (Activations & Promotions)
+- Added 5 photos to the gallery under **Activations & Promotions**: Tata Yodha mobile promotion van, Samsung Galaxy A roadshow truck, Airtel Women's Day stage décor, La Soirée "Arabian Opulence" evening, Airtel Durga Puja backdrop. Files are in `public/gallery/activations-promotions/` (resized to at most 2000px and compressed to about 130-330 KB each; the hidden location data (EXIF) was removed).
+- Removed the two placeholder tiles that were in this category ("Mall Roadshow" and "Brand Sampling Drive"). Placeholders remain for Events, Branding and Exhibitions until real photos arrive.
+- Gallery tiles now follow each photo's real shape (wide, tall or square) instead of one fixed shape, the full-size viewer fits tall photos on screen, and captions have a stronger dark gradient so they stay readable on bright photos. Items can now carry `width`, `height` and `focus` (see section 5).
+- The photos supplied were already reduced by the phone's sharing app (up to 2576px wide), which is enough for the website.
+- Files touched: `src/lib/data.ts`, `src/components/Gallery.tsx`, `public/gallery/activations-promotions/*`, `instructions.md`.
 
 <!-- Add new entries below this line -->
