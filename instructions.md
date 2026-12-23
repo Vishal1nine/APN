@@ -254,4 +254,11 @@ Newest entries at the bottom. Use this format:
 - The photos supplied were already reduced by the phone's sharing app (up to 2576px wide), which is enough for the website.
 - Files touched: `src/lib/data.ts`, `src/components/Gallery.tsx`, `public/gallery/activations-promotions/*`, `instructions.md`.
 
+### 2026-12-23: Ten photos added to Branding
+- Added 10 photos to the gallery under **Branding**, saved in `public/gallery/branding/` (resized to at most 2000px, compressed to about 60-420 KB each, hidden location data removed): City Union Bank branch signage (Salt Lake), SBFC Gold Loan signboard, JCB illuminated pylon sign, JCB showroom wall branding, IDFC FIRST Bank branch wall panels, Decathlon football court banner, Epson channel partner store branding, IDEE & IRUS eyewear backlit displays, Too Yumm in-store display, Guru IT Solution illuminated signage.
+- Removed the two placeholder tiles that were in the Branding category. Placeholders remain for Events and Exhibitions until real photos arrive.
+- Very wide photos (such as the Guru IT Solution sign and the bank panels) now show in a wider tile instead of being cropped at the sides.
+- Known quality note: the Guru IT Solution image is small (993px wide) and has a blue arrow mark in its corner; replace it with the original photo when available.
+- Files touched: `src/lib/data.ts`, `src/components/Gallery.tsx`, `public/gallery/branding/*`, `instructions.md`.
+
 <!-- Add new entries below this line -->

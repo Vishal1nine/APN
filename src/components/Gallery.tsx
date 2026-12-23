@@ -15,7 +15,7 @@ const tints = [
 const clamp = (n: number, min: number, max: number) => Math.min(max, Math.max(min, n));
 // Shape of the tile in the grid (very wide or very tall photos are cropped a little)
 const tileRatio = (i: GalleryItem) =>
-  i.width && i.height ? clamp(i.width / i.height, 0.6, 1.8) : i.tall ? 3 / 4 : 4 / 3;
+  i.width && i.height ? clamp(i.width / i.height, 0.6, 2.4) : i.tall ? 3 / 4 : 4 / 3;
 // Shape of the photo when opened full size
 const fullRatio = (i: GalleryItem) => (i.width && i.height ? i.width / i.height : 16 / 9);
 
