@@ -101,8 +101,12 @@ export const gallery: GalleryItem[] = [
   { id: 1, title: "Corporate Conference", category: "Events", type: "image", tall: true },
   { id: 2, title: "Product Launch Night", category: "Events", type: "video" },
   { id: 4, title: "Medical Symposium", category: "Events", type: "image", tall: true },
-  { id: 8, title: "Auto Expo Stall", category: "Exhibitions", type: "image" },
-  { id: 9, title: "Fashion Expo Stall", category: "Exhibitions", type: "image" },
+  { id: 25, title: "Indchemie Health Specialities Exhibition Stall", category: "Exhibitions", type: "image", src: "/gallery/exhibitions/indchemie-health-specialities-stall.jpg", width: 1500, height: 2000 },
+  { id: 26, title: "Macleods Osteva Exhibition Stall", category: "Exhibitions", type: "image", src: "/gallery/exhibitions/macleods-osteva-stall.jpg", width: 2000, height: 1500 },
+  { id: 27, title: "La Renon Corner Exhibition Stall", category: "Exhibitions", type: "image", src: "/gallery/exhibitions/la-renon-corner-stall.jpg", width: 2000, height: 1500 },
+  { id: 28, title: "Mankind, Drogyna & Dydroboon Exhibition Stall", category: "Exhibitions", type: "image", src: "/gallery/exhibitions/mankind-drogyna-dydroboon-stall.jpg", width: 2000, height: 1500 },
+  { id: 29, title: "USV Exhibition Stall", category: "Exhibitions", type: "image", src: "/gallery/exhibitions/usv-pharma-stall.jpg", width: 2000, height: 1500 },
+  { id: 30, title: "SMB Silvee Exhibition Stall", category: "Exhibitions", type: "image", src: "/gallery/exhibitions/smb-silvee-stall.jpg", width: 1500, height: 2000 },
 ];
 
 // Hero slideshow. Put photos in `public/hero/` (e.g. /hero/1.jpg) or use Cloudinary URLs.

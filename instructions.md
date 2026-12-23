@@ -261,4 +261,11 @@ Newest entries at the bottom. Use this format:
 - Known quality note: the Guru IT Solution image is small (993px wide) and has a blue arrow mark in its corner; replace it with the original photo when available.
 - Files touched: `src/lib/data.ts`, `src/components/Gallery.tsx`, `public/gallery/branding/*`, `instructions.md`.
 
+### 2026-12-23: Six photos added to Exhibitions
+- Added 6 photos to the gallery under **Exhibitions**, saved in `public/gallery/exhibitions/` (resized to at most 2000px, compressed to about 310-360 KB each, hidden location data removed): Indchemie Health Specialities, Macleods Osteva, La Renon corner stall, Mankind / Drogyna / Dydroboon, USV, SMB Silvee.
+- Removed the two placeholder tiles in this category ("Auto Expo Stall" and "Fashion Expo Stall"). Only **Events** still shows placeholders, until real photos arrive.
+- Titles were written from the signage visible in each photo; edit them in `src/lib/data.ts` if the company wants different wording.
+- Note: a few photos show unfinished set-up (plastic sheeting on floors or screens, boxes, a person seated at the La Renon stall). Better "finished stall" photos can replace them later.
+- Files touched: `src/lib/data.ts`, `public/gallery/exhibitions/*`, `instructions.md`.
+
 <!-- Add new entries below this line -->
