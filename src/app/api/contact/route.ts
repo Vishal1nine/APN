@@ -49,12 +49,8 @@ export async function POST(req: Request) {
   const pass = (process.env.GMAIL_APP_PASSWORD || "").replace(/\s/g, "");
 
   if (!pass || !to) {
-    // Never report success when nothing was delivered.
-    if (process.env.NODE_ENV !== "production") {
-      console.log("New enquiry (GMAIL_APP_PASSWORD not set, not emailed):", lead);
-      return NextResponse.json({ ok: true });
-    }
-    console.error("Enquiry NOT delivered: GMAIL_APP_PASSWORD or recipient is missing.", lead);
+    // Never report success when nothing was delivered (also while testing locally).
+    console.error("Enquiry NOT delivered: GMAIL_APP_PASSWORD is missing. Add it to .env.local and restart npm run dev.", lead);
     return NextResponse.json({ error: "Email is not configured" }, { status: 503 });
   }
 

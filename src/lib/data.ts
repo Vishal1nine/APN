@@ -3,7 +3,7 @@
 // Contact people (10-digit Indian numbers). Each gets a tap-to-call link and a WhatsApp chat link.
 // Only the name is shown on the site; the number is used inside the links.
 const contacts = [
-  { name: "Prashant Mishra", number: "7980364691" },
+  { name: "Prashant Mishra", number: "7687085255" },
   { name: "Nawab Ali", number: "7003209939" },
 ];
 
@@ -73,19 +73,50 @@ export type GalleryItem = {
   src?: string;
   // For videos: a short muted clip URL (Cloudinary) or a YouTube/Vimeo embed URL
   video?: string;
-  tall?: boolean;
+  tall?: boolean; // only used for placeholders without a photo
+  // Real photos: pixel size of the saved file (gives each tile its true shape) and which part to keep when cropped.
+  width?: number;
+  height?: number;
+  focus?: string; // CSS object-position, e.g. "center 40%"
 };
 
+// To add a photo: save it in public/gallery/<category>/ (about 2000px on the long side, JPEG), then add a line here
+// with src, width and height (see instructions.md). Items without `src` show a "Photo coming soon" tile.
 export const gallery: GalleryItem[] = [
-  { id: 1, title: "Corporate Conference", category: "Events", type: "image", tall: true },
-  { id: 2, title: "Product Launch Night", category: "Events", type: "video" },
-  { id: 3, title: "Mall Roadshow", category: "Activations & Promotions", type: "image" },
-  { id: 4, title: "Medical Symposium", category: "Events", type: "image", tall: true },
-  { id: 5, title: "Bank Branch Branding", category: "Branding", type: "image" },
-  { id: 6, title: "Brand Sampling Drive", category: "Activations & Promotions", type: "video", tall: true },
-  { id: 7, title: "Corporate Office Branding", category: "Branding", type: "image" },
-  { id: 8, title: "Auto Expo Stall", category: "Exhibitions", type: "image" },
-  { id: 9, title: "Fashion Expo Stall", category: "Exhibitions", type: "image" },
+  { id: 10, title: "Tata Yodha Mobile Promotion Van", category: "Activations & Promotions", type: "image", src: "/gallery/activations-promotions/tata-yodha-promo-van.jpg", width: 1280, height: 721 },
+  { id: 11, title: "Samsung Galaxy A Roadshow Truck", category: "Activations & Promotions", type: "image", src: "/gallery/activations-promotions/samsung-roadshow-truck.jpg", width: 1024, height: 768 },
+  { id: 12, title: "Airtel Women's Day Stage Décor", category: "Activations & Promotions", type: "image", src: "/gallery/activations-promotions/airtel-womens-day-stage.jpg", width: 2000, height: 900 },
+  { id: 13, title: "La Soirée: Arabian Opulence Evening", category: "Activations & Promotions", type: "image", src: "/gallery/activations-promotions/la-soiree-arabian-opulence.jpg", width: 900, height: 2000, focus: "center 40%" },
+  { id: 14, title: "Airtel Durga Puja Backdrop", category: "Activations & Promotions", type: "image", src: "/gallery/activations-promotions/airtel-durga-puja-backdrop.jpg", width: 2000, height: 900 },
+  { id: 15, title: "City Union Bank Branch Signage, Salt Lake", category: "Branding", type: "image", src: "/gallery/branding/city-union-bank-salt-lake-signage.jpg", width: 2000, height: 900 },
+  { id: 16, title: "SBFC Gold Loan Illuminated Signboard", category: "Branding", type: "image", src: "/gallery/branding/sbfc-gold-loan-signboard.jpg", width: 1200, height: 1600 },
+  { id: 17, title: "JCB Illuminated Pylon Sign", category: "Branding", type: "image", src: "/gallery/branding/jcb-illuminated-pylon-sign.jpg", width: 1204, height: 1600, focus: "center 25%" },
+  { id: 18, title: "JCB Showroom Wall Branding", category: "Branding", type: "image", src: "/gallery/branding/jcb-showroom-wall-branding.jpg", width: 1600, height: 1200 },
+  { id: 19, title: "IDFC FIRST Bank Branch Wall Panels", category: "Branding", type: "image", src: "/gallery/branding/idfc-first-bank-branch-panels.jpg", width: 2000, height: 900 },
+  { id: 20, title: "Decathlon Football Court Banner", category: "Branding", type: "image", src: "/gallery/branding/decathlon-football-court-banner.jpg", width: 2000, height: 900 },
+  { id: 21, title: "Epson Channel Partner Store Branding", category: "Branding", type: "image", src: "/gallery/branding/epson-channel-partner-store-branding.jpg", width: 1200, height: 1599 },
+  { id: 22, title: "IDEE & IRUS Eyewear Backlit Displays", category: "Branding", type: "image", src: "/gallery/branding/idee-irus-eyewear-lightboxes.jpg", width: 2000, height: 900 },
+  { id: 23, title: "Too Yumm In-Store Display", category: "Branding", type: "image", src: "/gallery/branding/too-yumm-in-store-display.jpg", width: 1125, height: 2000 },
+  { id: 24, title: "Guru IT Solution Illuminated Signage", category: "Branding", type: "image", src: "/gallery/branding/guru-it-solution-signage.jpg", width: 993, height: 447 },
+  { id: 31, title: "Dr. Reddy's Adaalat Meet: Courtroom-Themed Set", category: "Events", type: "image", src: "/gallery/events/dr-reddys-adaalat-meet-courtroom-setup.jpg", width: 2000, height: 1335 },
+  { id: 32, title: "PRISM Prostate Cancer Symposium Stage", category: "Events", type: "image", src: "/gallery/events/prism-prostate-cancer-symposium-stage.jpg", width: 2000, height: 900 },
+  { id: 33, title: "Gurucool Business Building Seminar", category: "Events", type: "image", src: "/gallery/events/gurucool-business-building-seminar.jpg", width: 2000, height: 900 },
+  { id: 34, title: "Autodesk Tech Studio Conference", category: "Events", type: "image", src: "/gallery/events/autodesk-tech-studio-conference.jpg", width: 2000, height: 900 },
+  { id: 35, title: "Fairy-Themed Celebration Décor", category: "Events", type: "image", src: "/gallery/events/fairy-themed-celebration-decor.jpg", width: 2000, height: 900 },
+  { id: 36, title: "Vertigo ISP Scientific Meet", category: "Events", type: "image", src: "/gallery/events/vertigo-isp-scientific-meet.jpg", width: 2000, height: 900 },
+  { id: 37, title: "Dr. Reddy's Nephrology Forum: Remodel the CKM Journey", category: "Events", type: "image", src: "/gallery/events/dr-reddys-nephrology-remodel-ckm-forum.jpg", width: 2000, height: 900 },
+  { id: 38, title: "Seminar Hall with Round-Table Seating", category: "Events", type: "image", src: "/gallery/events/seminar-hall-round-table-seating.jpg", width: 2000, height: 900 },
+  { id: 39, title: "Vivanta Hotel Seminar Stage Set-Up", category: "Events", type: "image", src: "/gallery/events/vivanta-hotel-seminar-stage.jpg", width: 1600, height: 900 },
+  { id: 40, title: "Vivanta Hotel Seminar Hall, Cabaret Seating", category: "Events", type: "image", src: "/gallery/events/vivanta-hotel-seminar-hall-cabaret-seating.jpg", width: 1280, height: 963 },
+  { id: 41, title: "Dr. Reddy's Neurocare Power Play Meet", category: "Events", type: "image", src: "/gallery/events/dr-reddys-neurocare-power-play-meet.jpg", width: 2000, height: 1125 },
+  { id: 42, title: "Power Play: Play to Win Sales Meet", category: "Events", type: "image", src: "/gallery/events/power-play-play-to-win-sales-meet.jpg", width: 2000, height: 1123 },
+  { id: 43, title: "Banquet Hall Round-Table Layout with Stage Lighting", category: "Events", type: "image", src: "/gallery/events/banquet-hall-round-table-stage-lighting.jpg", width: 2000, height: 1125 },
+  { id: 25, title: "Indchemie Health Specialities Exhibition Stall", category: "Exhibitions", type: "image", src: "/gallery/exhibitions/indchemie-health-specialities-stall.jpg", width: 1500, height: 2000 },
+  { id: 26, title: "Macleods Osteva Exhibition Stall", category: "Exhibitions", type: "image", src: "/gallery/exhibitions/macleods-osteva-stall.jpg", width: 2000, height: 1500 },
+  { id: 27, title: "La Renon Corner Exhibition Stall", category: "Exhibitions", type: "image", src: "/gallery/exhibitions/la-renon-corner-stall.jpg", width: 2000, height: 1500 },
+  { id: 28, title: "Mankind, Drogyna & Dydroboon Exhibition Stall", category: "Exhibitions", type: "image", src: "/gallery/exhibitions/mankind-drogyna-dydroboon-stall.jpg", width: 2000, height: 1500 },
+  { id: 29, title: "USV Exhibition Stall", category: "Exhibitions", type: "image", src: "/gallery/exhibitions/usv-pharma-stall.jpg", width: 2000, height: 1500 },
+  { id: 30, title: "SMB Silvee Exhibition Stall", category: "Exhibitions", type: "image", src: "/gallery/exhibitions/smb-silvee-stall.jpg", width: 1500, height: 2000 },
 ];
 
 // Hero slideshow. Put photos in `public/hero/` (e.g. /hero/1.jpg) or use Cloudinary URLs.

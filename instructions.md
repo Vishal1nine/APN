@@ -55,7 +55,7 @@ Check a production build before publishing: `npm run build`.
 | Instagram, Facebook, Google Maps icons and links | `src/lib/data.ts` → `socials` |
 | Full address (Contact section), short city name (About text), Google Maps link | `src/lib/data.ts` → `company.address`, `company.city`, `company.mapsUrl` |
 | Services | `src/lib/data.ts` → `services` |
-| Gallery photos and videos | `src/lib/data.ts` → `gallery` (set `src` to the image URL, `video` to a clip or YouTube/Vimeo embed URL) |
+| Gallery photos and videos | `src/lib/data.ts` → `gallery`. For a photo: save it in `public/gallery/<category-folder>/` (JPEG, about 2000px on the long side) and add a line with `src: "/gallery/<category-folder>/<file>.jpg"`, `width`, `height` (the saved file's size in pixels), and `focus` if a tall photo needs a different part shown in the tile. For a video: set `video` to a short clip URL or a YouTube/Vimeo embed URL |
 | Stats (events delivered, years...) | `src/lib/data.ts` → `stats` |
 | Testimonials | `src/lib/data.ts` → `testimonials` |
 | Headline and hero text | `src/components/Hero.tsx` |
@@ -89,7 +89,7 @@ apn-events/
 
 ## 7. Enquiry emails (Gmail) and environment settings
 
-Every enquiry from the "Send enquiry" form is emailed to `company.email` in `src/lib/data.ts` (currently prashant.apnevents@gmail.com). The email is sent through that same Gmail account, so replying goes straight to the customer when they gave an email address.
+Every enquiry from the "Send enquiry" form is emailed to `company.email` in `src/lib/data.ts` (currently prashant.apnevents@gmail.com, temporary until the company domain is bought). The email is sent through that same Gmail account, so replying goes straight to the customer when they gave an email address.
 
 **One-time setup (about 5 minutes)**
 1. Sign in to the company Gmail account and open myaccount.google.com → Security.
@@ -110,7 +110,7 @@ Every enquiry from the "Send enquiry" form is emailed to `company.email` in `src
 
 **When the company domain is bought:** change `company.email` to the new address. If it is a Google Workspace or other mailbox, create its app password or SMTP login the same way. A dedicated sending service such as Resend (resend.com) is also an option later.
 
-**Local testing:** with `npm run dev` and no password, enquiries are only printed in the Terminal. On the live site a missing password is reported as an error, never as success.
+**Local testing:** the app password must belong to the Gmail account in `company.email` (that account sends the email), or set `GMAIL_USER` to the account the password belongs to. A missing password is reported as an error on the form, never as success, and the Terminal running `npm run dev` shows the exact reason.
 
 ## 8. Working with GitHub
 
@@ -237,5 +237,42 @@ Newest entries at the bottom. Use this format:
 - If email delivery is not set up, the live site no longer shows a false "Thank you": the visitor sees an error asking them to call or WhatsApp. (Before, the enquiry was only written to a log.)
 - Added `.env.example` to the repository (it was previously ignored) and noted in `.gitignore`.
 - Files touched: `src/app/api/contact/route.ts`, `src/lib/data.ts`, `src/components/Contact.tsx`, `package.json`, `package-lock.json`, `.env.example`, `.gitignore`, `instructions.md`.
+
+### 2026-12-22: Clearer errors while testing the enquiry form
+- While testing locally, a missing `GMAIL_APP_PASSWORD` now shows the error on the form (before, local runs showed "Thank you" without sending anything). The Terminal running `npm run dev` prints the reason.
+- The enquiry email address stays prashant.apnevents@gmail.com. A test address was tried and reverted before release.
+- Files touched: `src/app/api/contact/route.ts`, `instructions.md`.
+
+### 2026-12-22: New phone number for Prashant Mishra
+- Prashant Mishra's number is now +91 76870 85255 (was +91 79803 64691). The call button and the WhatsApp chat link both use the new number. Nawab Ali's number is unchanged.
+- File touched: `src/lib/data.ts` (`contacts`).
+
+### 2026-12-23: First real photos in the gallery (Activations & Promotions)
+- Added 5 photos to the gallery under **Activations & Promotions**: Tata Yodha mobile promotion van, Samsung Galaxy A roadshow truck, Airtel Women's Day stage décor, La Soirée "Arabian Opulence" evening, Airtel Durga Puja backdrop. Files are in `public/gallery/activations-promotions/` (resized to at most 2000px and compressed to about 130-330 KB each; the hidden location data (EXIF) was removed).
+- Removed the two placeholder tiles that were in this category ("Mall Roadshow" and "Brand Sampling Drive"). Placeholders remain for Events, Branding and Exhibitions until real photos arrive.
+- Gallery tiles now follow each photo's real shape (wide, tall or square) instead of one fixed shape, the full-size viewer fits tall photos on screen, and captions have a stronger dark gradient so they stay readable on bright photos. Items can now carry `width`, `height` and `focus` (see section 5).
+- The photos supplied were already reduced by the phone's sharing app (up to 2576px wide), which is enough for the website.
+- Files touched: `src/lib/data.ts`, `src/components/Gallery.tsx`, `public/gallery/activations-promotions/*`, `instructions.md`.
+
+### 2026-12-23: Ten photos added to Branding
+- Added 10 photos to the gallery under **Branding**, saved in `public/gallery/branding/` (resized to at most 2000px, compressed to about 60-420 KB each, hidden location data removed): City Union Bank branch signage (Salt Lake), SBFC Gold Loan signboard, JCB illuminated pylon sign, JCB showroom wall branding, IDFC FIRST Bank branch wall panels, Decathlon football court banner, Epson channel partner store branding, IDEE & IRUS eyewear backlit displays, Too Yumm in-store display, Guru IT Solution illuminated signage.
+- Removed the two placeholder tiles that were in the Branding category. Placeholders remain for Events and Exhibitions until real photos arrive.
+- Very wide photos (such as the Guru IT Solution sign and the bank panels) now show in a wider tile instead of being cropped at the sides.
+- Known quality note: the Guru IT Solution image is small (993px wide) and has a blue arrow mark in its corner; replace it with the original photo when available.
+- Files touched: `src/lib/data.ts`, `src/components/Gallery.tsx`, `public/gallery/branding/*`, `instructions.md`.
+
+### 2026-12-23: Six photos added to Exhibitions
+- Added 6 photos to the gallery under **Exhibitions**, saved in `public/gallery/exhibitions/` (resized to at most 2000px, compressed to about 310-360 KB each, hidden location data removed): Indchemie Health Specialities, Macleods Osteva, La Renon corner stall, Mankind / Drogyna / Dydroboon, USV, SMB Silvee.
+- Removed the two placeholder tiles in this category ("Auto Expo Stall" and "Fashion Expo Stall"). Only **Events** still shows placeholders, until real photos arrive.
+- Titles were written from the signage visible in each photo; edit them in `src/lib/data.ts` if the company wants different wording.
+- Note: a few photos show unfinished set-up (plastic sheeting on floors or screens, boxes, a person seated at the La Renon stall). Better "finished stall" photos can replace them later.
+- Files touched: `src/lib/data.ts`, `public/gallery/exhibitions/*`, `instructions.md`.
+
+### 2026-12-23: Thirteen photos added to Events
+- Added 13 photos to the gallery under **Events**, saved in `public/gallery/events/` (resized to at most 2000px, compressed to about 170-440 KB each, hidden location data removed): Dr. Reddy's Adaalat Meet, PRISM prostate cancer symposium, Gurucool Business Building Seminar, Autodesk Tech Studio, a fairy-themed celebration, Vertigo ISP, Dr. Reddy's Nephrology forum, two Vivanta hotel seminar halls, Dr. Reddy's Neurocare Power Play meet, the Power Play: Play to Win sales meet, plus two hall set-ups without branding.
+- Removed the three placeholder tiles in this category ("Corporate Conference", "Product Launch Night", "Medical Symposium"). No placeholders remain in the gallery now; the gallery lists Events photos last, after Branding and Exhibitions.
+- The camera-brand strip at the bottom of one photo was cropped off.
+- Titles were written from the signage visible in each photo; edit them in `src/lib/data.ts` if wanted.
+- Files touched: `src/lib/data.ts`, `public/gallery/events/*`, `instructions.md`.
 
 <!-- Add new entries below this line -->

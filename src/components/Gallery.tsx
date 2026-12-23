@@ -12,11 +12,16 @@ const tints = [
   "from-[#19b5ee]/35 to-[#a3d65c]/10",
 ];
 
+const clamp = (n: number, min: number, max: number) => Math.min(max, Math.max(min, n));
+// Shape of the tile in the grid (very wide or very tall photos are cropped a little)
+const tileRatio = (i: GalleryItem) =>
+  i.width && i.height ? clamp(i.width / i.height, 0.6, 2.4) : i.tall ? 3 / 4 : 4 / 3;
+// Shape of the photo when opened full size
+const fullRatio = (i: GalleryItem) => (i.width && i.height ? i.width / i.height : 16 / 9);
+
 function Tile({ item, index }: { item: GalleryItem; index: number }) {
   return (
-    <div
-      className={`relative w-full overflow-hidden bg-card ${item.tall ? "aspect-[3/4]" : "aspect-[4/3]"}`}
-    >
+    <div className="relative w-full overflow-hidden bg-card" style={{ aspectRatio: tileRatio(item) }}>
       {item.src ? (
         <Image
           src={item.src}
@@ -24,6 +29,7 @@ function Tile({ item, index }: { item: GalleryItem; index: number }) {
           fill
           sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
           className="object-cover transition duration-700 group-hover:scale-110"
+          style={{ objectPosition: item.focus ?? "center" }}
         />
       ) : (
         <div className={`absolute inset-0 bg-gradient-to-br ${tints[index % 3]} transition duration-700 group-hover:scale-110`}>
@@ -32,7 +38,7 @@ function Tile({ item, index }: { item: GalleryItem; index: number }) {
           </span>
         </div>
       )}
-      <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-transparent to-transparent opacity-80 transition group-hover:opacity-100" />
+      <div className="absolute inset-0 bg-gradient-to-t from-black/90 from-0% via-black/50 via-30% to-transparent to-65% transition group-hover:opacity-100" />
       {item.type === "video" && (
         <span className="absolute right-4 top-4 flex h-11 w-11 items-center justify-center rounded-full bg-black/60 backdrop-blur">
           <svg viewBox="0 0 24 24" className="h-4 w-4 translate-x-px fill-white" aria-hidden>
@@ -134,8 +140,11 @@ export function Gallery() {
             >
               ×
             </button>
-            <div className="w-full max-w-4xl" onClick={(e) => e.stopPropagation()}>
-              <div className="relative aspect-video overflow-hidden rounded-2xl border border-line bg-card">
+            <div className="w-full max-w-5xl" onClick={(e) => e.stopPropagation()}>
+              <div
+                className="relative mx-auto overflow-hidden rounded-2xl border border-line bg-card"
+                style={{ aspectRatio: fullRatio(current), width: `min(100%, calc(76vh * ${fullRatio(current)}))` }}
+              >
                 {current.type === "video" && current.video ? (
                   current.video.includes("youtube") || current.video.includes("vimeo") ? (
                     <iframe
@@ -149,7 +158,7 @@ export function Gallery() {
                     <video src={current.video} controls autoPlay playsInline className="absolute inset-0 h-full w-full" />
                   )
                 ) : current.src ? (
-                  <Image src={current.src} alt={current.title} fill sizes="900px" className="object-contain" />
+                  <Image src={current.src} alt={current.title} fill sizes="(min-width: 1024px) 70vw, 100vw" className="object-contain" />
                 ) : (
                   <div className="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-[#a3d65c]/25 via-[#3cc7a0]/15 to-[#19b5ee]/25 text-white/40">
                     Add this event&apos;s photo or video in <code className="mx-1">src/lib/data.ts</code>
