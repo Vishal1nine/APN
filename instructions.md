@@ -52,6 +52,8 @@ Check a production build before publishing: `npm run build`.
 | To change | Edit this file |
 | --- | --- |
 | Contact people (name and phone; call and WhatsApp links are created from these), address, business email | `src/lib/data.ts` → `contacts` and `company` (`email` turns the Gmail icon on) |
+| Floating WhatsApp button | `src/components/WhatsAppButton.tsx` (opens a chat with the first person in `contacts` in `src/lib/data.ts`) |
+| Link-preview image (shown when the site is shared on WhatsApp / social media) | replace `src/app/opengraph-image.png` and `src/app/twitter-image.png` (1200 x 630 px). Set `NEXT_PUBLIC_SITE_URL` once the domain exists (see `.env.example`) |
 | Instagram, Facebook, LinkedIn, Google Maps icons and links | `src/lib/data.ts` → `socials` |
 | Full address (Contact section), short city name (About text), Google Maps link | `src/lib/data.ts` → `company.address`, `company.city`, `company.mapsUrl` |
 | Services | `src/lib/data.ts` → `services` |
@@ -306,5 +308,13 @@ Newest entries at the bottom. Use this format:
 - **Fonts for the numbers:** the About numbers (300+, 10+, 100+, 24/7) now use the clean sans-serif font instead of the decorative serif, whose old-style digits looked uneven. Any other digits in serif text now use full-height (lining) figures.
 - **International Events cards:** numbers removed; each card has a short accent line above a larger heading, like the Services cards.
 - Files touched: `src/components/Contact.tsx`, `icons.tsx`, `About.tsx`, `International.tsx`, `src/app/globals.css`, `src/lib/data.ts`, `instructions.md`.
+
+### 2026-12-24: Gallery paging, WhatsApp button, link preview, footer
+- **Gallery:** the "All" view now shows 12 photos at first, mixing the four services (one from each in turn), with a "View more" button (12 more each press, with a "Showing X of Y" count). Choosing a category still shows all of its photos. This keeps the page short, especially on phones.
+- **Floating WhatsApp button:** a green button fixed in the bottom-right corner of every screen. It opens a WhatsApp chat with the first contact (Prashant Mishra).
+- **Link-preview image:** added `opengraph-image.png` and `twitter-image.png` (logo on black). WhatsApp, Facebook, LinkedIn and others show it when the site link is shared. It needs the public web address: set `NEXT_PUBLIC_SITE_URL` (or it uses the Vercel project address) once the site is live.
+- **Footer:** now has the address, quick links, call and WhatsApp buttons for both contacts, and the social icons (Instagram, Facebook, LinkedIn, Maps, Gmail).
+- Not changed: the three client reviews are still placeholders ("Client name") and must be replaced with real ones before launch.
+- Files touched: `src/components/Gallery.tsx`, `WhatsAppButton.tsx` (new), `Footer.tsx`, `src/app/page.tsx`, `src/app/layout.tsx`, `src/app/opengraph-image.png` (new), `src/app/twitter-image.png` (new), `.env.example`, `instructions.md`.
 
 <!-- Add new entries below this line -->

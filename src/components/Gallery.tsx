@@ -54,11 +54,27 @@ function Tile({ item, index }: { item: GalleryItem; index: number }) {
   );
 }
 
+const PAGE_SIZE = 12;
+
+function interleave<T extends { category: string }>(list: T[]): T[] {
+  const groups = new Map<string, T[]>();
+  for (const g of list) groups.set(g.category, [...(groups.get(g.category) ?? []), g]);
+  const queues = [...groups.values()];
+  const out: T[] = [];
+  for (let i = 0; out.length < list.length; i++) for (const q of queues) if (q[i]) out.push(q[i]);
+  return out;
+}
+
 export function Gallery() {
   const [active, setActive] = useState<(typeof categories)[number]>("All");
   const [openId, setOpenId] = useState<number | null>(null);
 
-  const items = gallery.filter((g) => active === "All" || g.category === active);
+  const [limit, setLimit] = useState(PAGE_SIZE);
+
+  // "All" mixes the four services (one from each in turn) so the first photos show variety.
+  const filtered = gallery.filter((g) => active === "All" || g.category === active);
+  const all = active === "All" ? interleave(filtered) : filtered;
+  const items = all.slice(0, limit);
   const current = gallery.find((g) => g.id === openId) ?? null;
 
   const close = useCallback(() => setOpenId(null), []);
@@ -89,7 +105,10 @@ export function Gallery() {
               key={c}
               role="tab"
               aria-selected={active === c}
-              onClick={() => setActive(c)}
+              onClick={() => {
+                setActive(c);
+                setLimit(PAGE_SIZE);
+              }}
               className={`rounded-full px-5 py-2 text-sm transition ${
                 active === c ? "bg-brand font-semibold text-black" : "border border-line text-white/70 hover:text-white"
               }`}
@@ -118,6 +137,20 @@ export function Gallery() {
             ))}
           </AnimatePresence>
         </motion.div>
+
+        {all.length > items.length && (
+          <div className="mt-10 text-center">
+            <button
+              onClick={() => setLimit((l) => l + PAGE_SIZE)}
+              className="border-brand rounded-full px-8 py-3.5 font-semibold text-white transition hover:scale-[1.03]"
+            >
+              View more
+            </button>
+            <p className="mt-3 text-xs text-white/40">
+              Showing {items.length} of {all.length}
+            </p>
+          </div>
+        )}
       </div>
 
       <AnimatePresence>
