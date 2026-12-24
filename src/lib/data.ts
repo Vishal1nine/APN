@@ -135,6 +135,11 @@ export const heroSlides: HeroSlide[] = [
   { src: "/gallery/events/vertigo-isp-scientific-meet.jpg", alt: "Vertigo ISP scientific meet" },
 ];
 
+// International Events photos: add entries like { src: "/international/dubai-conference.jpg", alt: "Conference in Dubai" }.
+// Put the files in `public/international/`. The photo grid appears on the site once there is at least one.
+export type InternationalPhoto = { src: string; alt: string };
+export const internationalPhotos: InternationalPhoto[] = [];
+
 export const international = {
   title: "International Events",
   text: "Our work does not stop at the border. We plan and run events outside India, handling venues, vendors, travel, logistics and on-ground management so your international audience gets the same polished experience.",
@@ -145,10 +150,39 @@ export const international = {
   ],
 };
 
+// Brands shown in the scrolling ribbon under the client reviews.
+// Add `logo: "/brands/name.png"` (file in `public/brands/`) to show a logo image instead of the name.
+export type Brand = { name: string; logo?: string };
+export const brands: Brand[] = [
+  { name: "Airtel" },
+  { name: "Samsung" },
+  { name: "Tata Motors" },
+  { name: "JCB" },
+  { name: "IDFC FIRST Bank" },
+  { name: "City Union Bank" },
+  { name: "SBFC Finance" },
+  { name: "Decathlon" },
+  { name: "Epson" },
+  { name: "Too Yumm" },
+  { name: "Dr. Reddy's" },
+  { name: "Autodesk" },
+  { name: "Abbott" },
+  { name: "Macleods" },
+  { name: "Mankind Pharma" },
+  { name: "USV" },
+  { name: "Indchemie" },
+  { name: "La Renon" },
+  { name: "Drogyna" },
+  { name: "SMB" },
+  { name: "Gurucool" },
+  { name: "IDEE" },
+  { name: "IRUS" },
+];
+
 export const stats = [
-  { value: "500+", label: "Events delivered" },
+  { value: "300+", label: "Events delivered" },
   { value: "10+", label: "Years of experience" },
-  { value: "100+", label: "Happy brands & families" },
+  { value: "100+", label: "Happy clients" },
   { value: "24/7", label: "On-ground support" },
 ];
 

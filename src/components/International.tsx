@@ -1,11 +1,23 @@
-import { international } from "@/lib/data";
+import Image from "next/image";
+import { international, internationalPhotos } from "@/lib/data";
 import { Reveal, SectionHeading } from "./Reveal";
 
 export function International() {
   return (
-    <section id="international" className="bg-surface py-24 sm:py-32">
-      <div className="mx-auto max-w-7xl px-5 sm:px-8">
+    <section id="international" className="mx-auto max-w-7xl px-5 py-24 sm:px-8 sm:py-32">
+      <div>
         <SectionHeading eyebrow="Beyond borders" title={international.title} text={international.text} />
+        {internationalPhotos.length > 0 && (
+          <div className="mb-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {internationalPhotos.map((p) => (
+              <Reveal key={p.src}>
+                <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-line">
+                  <Image src={p.src} alt={p.alt} fill sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" className="object-cover" />
+                </div>
+              </Reveal>
+            ))}
+          </div>
+        )}
         <div className="grid gap-5 md:grid-cols-3">
           {international.points.map((p, i) => (
             <Reveal key={p.title} delay={i * 0.1}>

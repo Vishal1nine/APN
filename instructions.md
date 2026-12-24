@@ -61,6 +61,8 @@ Check a production build before publishing: `npm run build`.
 | Headline and hero text | `src/components/Hero.tsx` |
 | Hero background slideshow photos | `src/lib/data.ts` → `heroSlides` (set `src` to any photo file in `public/`, such as one already in `public/gallery/`, or to a Cloudinary URL). Add or remove slides freely; they change every 5.5 seconds |
 | International Events section text | `src/lib/data.ts` → `international` |
+| International Events photos | `src/lib/data.ts` → `internationalPhotos` (save files in `public/international/`; the photo grid shows once there is at least one) |
+| Brands ribbon (scrolling client names or logos) | `src/lib/data.ts` → `brands`. Add `logo: "/brands/name.png"` (file in `public/brands/`) to show a logo instead of the name |
 | Top bar links | `src/components/Navbar.tsx` → `links` |
 | About text | `src/components/About.tsx` |
 | Enquiry form fields | `src/components/Contact.tsx` and `src/app/api/contact/route.ts` |
@@ -288,5 +290,14 @@ Newest entries at the bottom. Use this format:
 ### 2026-12-24: Fairy-themed celebration photo removed
 - Removed the fairy-themed celebration photo from the gallery (it looked like a children's party, which is not a service the company is promoting) and deleted its file from `public/gallery/events/`. Events now has 12 photos.
 - Files touched: `src/lib/data.ts`, `public/gallery/events/fairy-themed-celebration-decor.jpg` (deleted), `instructions.md`.
+
+### 2026-12-24: Homepage layout update
+- **Hero:** the slideshow is now the main focus. The dark overlay is much lighter, the description paragraph is deleted, and the headline (smaller, with a soft shadow), the "See our work" and "Get a quote" buttons and the "Events | Activations | Promotions" line sit low on the screen. "Plan your event" stays in the top bar.
+- **Section order is now:** Services, Our Work, International Events, About, Clients (reviews), Brands ribbon, Contact. The top bar links follow the same order. Section backgrounds alternate dark and slightly lighter.
+- **Services cards:** numbers removed; headings are bigger and the four cards are now in two columns, so each has room for more text.
+- **International Events:** moved up before About. A photo grid is ready: add photos to `internationalPhotos` in `src/lib/data.ts`.
+- **Stats:** now "300+ Events delivered" and "100+ Happy clients" (years of experience and 24/7 support unchanged).
+- **Brands ribbon:** new slowly scrolling strip under the client reviews (pauses on hover, still for visitors with reduced motion). For now it shows brand names taken from the photos in the gallery (Airtel, Samsung, Tata Motors, JCB, IDFC FIRST Bank, City Union Bank, SBFC Finance, Decathlon, Epson, Too Yumm, Dr. Reddy's, Autodesk, Abbott, Macleods, Mankind Pharma, USV, Indchemie, La Renon, Drogyna, SMB, Gurucool, IDEE, IRUS). Replace with real logo images when available, and confirm the company may show each brand.
+- Files touched: `src/app/page.tsx`, `src/app/globals.css`, `src/components/Hero.tsx`, `HeroSlideshow.tsx`, `Services.tsx`, `International.tsx`, `About.tsx`, `Testimonials.tsx`, `Navbar.tsx`, new `Brands.tsx`, `src/lib/data.ts`, `instructions.md`.
 
 <!-- Add new entries below this line -->

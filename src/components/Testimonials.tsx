@@ -3,7 +3,7 @@ import { Reveal, SectionHeading } from "./Reveal";
 
 export function Testimonials() {
   return (
-    <section id="testimonials" className="bg-surface py-24 sm:py-32">
+    <section id="testimonials" className="py-24 sm:py-32">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <SectionHeading eyebrow="Kind words" title="What our clients say" />
         <div className="grid gap-5 md:grid-cols-3">

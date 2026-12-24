@@ -51,9 +51,10 @@ export function HeroSlideshow({ interval = 5500 }: { interval?: number }) {
         </motion.div>
       </AnimatePresence>
 
-      {/* Dark overlay keeps the heading readable on any photo */}
-      <div className="pointer-events-none absolute inset-0 bg-black/55" />
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/50 via-transparent to-black" />
+      {/* Light overlay: the photos stay bright; only the top (menu) and bottom (text) get a soft shade */}
+      <div className="pointer-events-none absolute inset-0 bg-black/15" />
+      <div className="pointer-events-none absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-black/60 to-transparent" />
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-3/5 bg-gradient-to-t from-black via-black/60 to-transparent" />
 
       {count > 1 && (
         <div className="absolute bottom-6 left-1/2 z-20 flex -translate-x-1/2 gap-2">

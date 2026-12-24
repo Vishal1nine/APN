@@ -3,8 +3,8 @@ import { Reveal, SectionHeading } from "./Reveal";
 
 export function About() {
   return (
-    <section id="about" className="mx-auto max-w-7xl px-5 py-24 sm:px-8 sm:py-32">
-      <div className="grid items-center gap-14 lg:grid-cols-2">
+    <section id="about" className="bg-surface py-24 sm:py-32">
+      <div className="mx-auto grid max-w-7xl px-5 sm:px-8 items-center gap-14 lg:grid-cols-2">
         <Reveal>
           <p className="text-brand text-sm font-medium uppercase tracking-[0.3em]">About us</p>
           <h2 className="mt-3 font-serif text-4xl font-medium sm:text-5xl">
