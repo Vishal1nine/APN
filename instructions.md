@@ -269,8 +269,8 @@ Newest entries at the bottom. Use this format:
 - Note: a few photos show unfinished set-up (plastic sheeting on floors or screens, boxes, a person seated at the La Renon stall). Better "finished stall" photos can replace them later.
 - Files touched: `src/lib/data.ts`, `public/gallery/exhibitions/*`, `instructions.md`.
 
-### 2026-12-23: Thirteen photos added to Events
-- Added 13 photos to the gallery under **Events**, saved in `public/gallery/events/` (resized to at most 2000px, compressed to about 170-440 KB each, hidden location data removed): Dr. Reddy's Adaalat Meet, PRISM prostate cancer symposium, Gurucool Business Building Seminar, Autodesk Tech Studio, a fairy-themed celebration, Vertigo ISP, Dr. Reddy's Nephrology forum, two Vivanta hotel seminar halls, Dr. Reddy's Neurocare Power Play meet, the Power Play: Play to Win sales meet, plus two hall set-ups without branding.
+### 2026-12-23: Thirteen photos added to Events (now twelve, see 2026-12-24)
+- Added 13 photos to the gallery under **Events**, saved in `public/gallery/events/` (resized to at most 2000px, compressed to about 170-440 KB each, hidden location data removed): Dr. Reddy's Adaalat Meet, PRISM prostate cancer symposium, Gurucool Business Building Seminar, Autodesk Tech Studio, Vertigo ISP, Dr. Reddy's Nephrology forum, two Vivanta hotel seminar halls, Dr. Reddy's Neurocare Power Play meet, the Power Play: Play to Win sales meet, plus two hall set-ups without branding.
 - Removed the three placeholder tiles in this category ("Corporate Conference", "Product Launch Night", "Medical Symposium"). No placeholders remain in the gallery now; the gallery lists Events photos last, after Branding and Exhibitions.
 - The camera-brand strip at the bottom of one photo was cropped off.
 - Titles were written from the signage visible in each photo; edit them in `src/lib/data.ts` if wanted.
@@ -284,5 +284,9 @@ Newest entries at the bottom. Use this format:
 - The slideshow behind the main headline now cycles through 10 photos from the gallery, mixing all four services: PRISM symposium, Airtel Women's Day stage, USV stall, IDEE & IRUS eyewear displays, Dr. Reddy's Nephrology forum, Airtel Durga Puja backdrop, La Renon stall, JCB showroom, Autodesk Tech Studio, Vertigo ISP.
 - The slideshow reuses the gallery files, so no new images were added. To change it, edit `heroSlides` in `src/lib/data.ts` (see section 5): add, remove or reorder lines, each pointing to a photo file.
 - File touched: `src/lib/data.ts`.
+
+### 2026-12-24: Fairy-themed celebration photo removed
+- Removed the fairy-themed celebration photo from the gallery (it looked like a children's party, which is not a service the company is promoting) and deleted its file from `public/gallery/events/`. Events now has 12 photos.
+- Files touched: `src/lib/data.ts`, `public/gallery/events/fairy-themed-celebration-decor.jpg` (deleted), `instructions.md`.
 
 <!-- Add new entries below this line -->
