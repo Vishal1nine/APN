@@ -342,4 +342,12 @@ Newest entries at the bottom. Use this format:
 - **The "N" badge:** the round "N" in the bottom-left corner is Next.js's developer tool and only appears on the developer's own computer while running `npm run dev`. Visitors to the live site never see it, and it cannot be replaced with a logo. It is now hidden (`devIndicators: false` in `next.config.ts`; remove that line to bring it back).
 - Files touched: `src/lib/data.ts`, `next.config.ts`, `src/app/favicon.ico`, `src/app/icon.png`, `src/app/apple-icon.png`, `instructions.md`.
 
+### 2026-12-24: search-friendly title, Google business details, small polish
+- **Page title and description:** now say "Event Management Company in Kolkata" and name the four services, so Google can match searches like "event management company Kolkata". Edit them in `src/app/layout.tsx` (`metadata`).
+- **Google business details (invisible to visitors):** `src/app/layout.tsx` adds structured data (name, address, phones, email, map link, social pages) taken from `src/lib/data.ts`, so changes there flow through automatically.
+- **`robots.txt` and `sitemap.xml`:** new files `src/app/robots.ts` and `src/app/sitemap.ts`. They use the address set in `NEXT_PUBLIC_SITE_URL`, so set that once the domain exists.
+- **Contact form:** removed the empty gap under the "Send enquiry" button (the message line only takes space when a message shows).
+- **Hero:** the small "Events | Activations | Promotions" line is slightly bolder with a soft shadow so it stays readable on bright photos.
+- Files touched: `src/app/layout.tsx`, `src/app/robots.ts`, `src/app/sitemap.ts`, `src/components/Contact.tsx`, `src/components/Hero.tsx`, `instructions.md`.
+
 <!-- Add new entries below this line -->
