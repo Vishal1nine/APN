@@ -15,7 +15,7 @@ const iconFor = { instagram: InstagramIcon, facebook: FacebookIcon, linkedin: Li
 export function Footer() {
   const icon = "flex h-10 w-10 items-center justify-center rounded-full border border-line text-white/70 transition hover:border-teal hover:text-teal";
   return (
-    <footer className="border-t border-line pb-24 pt-14 sm:pb-8">
+    <footer className="border-t border-line pb-40 pt-14 sm:pb-8">
       <div className="mx-auto grid max-w-7xl gap-10 px-5 sm:px-8 md:grid-cols-3">
         <div>
           <p className="font-serif text-2xl">{company.name}</p>

@@ -52,7 +52,7 @@ Check a production build before publishing: `npm run build`.
 | To change | Edit this file |
 | --- | --- |
 | Contact people (name and phone; call and WhatsApp links are created from these), address, business email | `src/lib/data.ts` → `contacts` and `company` (`email` turns the Gmail icon on) |
-| Floating WhatsApp button | `src/components/WhatsAppButton.tsx` (opens a chat with the first person in `contacts` in `src/lib/data.ts`) |
+| Floating Call and WhatsApp buttons (each opens a list of the people) | `src/components/FloatingContact.tsx`; the people come from `contacts` in `src/lib/data.ts` |
 | Link-preview image (shown when the site is shared on WhatsApp / social media) | replace `src/app/opengraph-image.png` and `src/app/twitter-image.png` (1200 x 630 px). Set `NEXT_PUBLIC_SITE_URL` once the domain exists (see `.env.example`) |
 | Instagram, Facebook, LinkedIn, Google Maps icons and links | `src/lib/data.ts` → `socials` |
 | Full address (Contact section), short city name (About text), Google Maps link | `src/lib/data.ts` → `company.address`, `company.city`, `company.mapsUrl` |
@@ -316,5 +316,12 @@ Newest entries at the bottom. Use this format:
 - **Footer:** now has the address, quick links, call and WhatsApp buttons for both contacts, and the social icons (Instagram, Facebook, LinkedIn, Maps, Gmail).
 - Not changed: the three client reviews are still placeholders ("Client name") and must be replaced with real ones before launch.
 - Files touched: `src/components/Gallery.tsx`, `WhatsAppButton.tsx` (new), `Footer.tsx`, `src/app/page.tsx`, `src/app/layout.tsx`, `src/app/opengraph-image.png` (new), `src/app/twitter-image.png` (new), `.env.example`, `instructions.md`.
+
+### 2026-12-24: Centered contact form, Call and WhatsApp pop-up buttons
+- **Contact section:** the contact details card is gone. The enquiry form is now a single centered card, so there is no empty space or uneven height. The team's call and WhatsApp buttons, the address and the social icons are all in the footer (and the floating buttons). A line under the form, "Prefer to talk? Call us or message us on WhatsApp", opens the same pop-up lists as the floating buttons.
+- **Event date:** the date field now has the visible label "Event date (optional)".
+- **Floating buttons:** the single WhatsApp button is replaced by two buttons in the bottom-right corner: **Call** (gradient) and **WhatsApp** (green). Tapping either opens a small list with Prashant Mishra and Nawab Ali; choosing a name starts the call or opens that person's WhatsApp chat. The list closes with Escape, a tap outside, or by tapping the button again. Add or remove people in `contacts` in `src/lib/data.ts` and the lists update.
+- The form's error message now says "Please use the Call or WhatsApp buttons instead".
+- Files touched: `src/components/Contact.tsx`, `FloatingContact.tsx` (new, replaces `WhatsAppButton.tsx`), `Footer.tsx` (more bottom space on phones), `src/app/page.tsx`, `instructions.md`.
 
 <!-- Add new entries below this line -->
