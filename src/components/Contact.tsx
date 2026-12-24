@@ -92,7 +92,7 @@ export function Contact() {
             >
               {status === "sending" ? "Sending..." : "Send enquiry"}
             </button>
-            <p role="status" aria-live="polite" className="min-h-6 text-center text-sm">
+            <p role="status" aria-live="polite" className="text-center text-sm empty:hidden">
               {status === "sent" && <span className="text-teal">Thank you! We will contact you shortly.</span>}
               {status === "error" && (
                 <span className="text-red-400">Sorry, your enquiry could not be sent. Please use the Call or WhatsApp buttons instead.</span>

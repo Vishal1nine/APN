@@ -12,7 +12,7 @@ export function Hero() {
 
       {/* Text sits low on the screen so the photos stay the main focus */}
       <div className="relative z-10 mx-auto flex max-w-5xl flex-col items-center px-5 pb-24 text-center sm:px-8 sm:pb-28">
-        <p className="text-[0.65rem] uppercase tracking-[0.4em] text-white/70 sm:text-xs">{company.tagline}</p>
+        <p className="hero-shadow text-[0.65rem] font-medium uppercase tracking-[0.4em] text-white/90 sm:text-xs">{company.tagline}</p>
         <motion.h1
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
