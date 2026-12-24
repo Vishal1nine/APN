@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { Reveal, SectionHeading } from "./Reveal";
+import { SocialLinks } from "./SocialLinks";
 
 type Status = "idle" | "sending" | "sent" | "error";
 
@@ -111,6 +112,8 @@ export function Contact() {
           </button>
           .
         </p>
+
+        <SocialLinks className="mt-8" />
       </div>
     </section>
   );
