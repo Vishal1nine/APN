@@ -350,4 +350,8 @@ Newest entries at the bottom. Use this format:
 - **Hero:** the small "Events | Activations | Promotions" line is slightly bolder with a soft shadow so it stays readable on bright photos.
 - Files touched: `src/app/layout.tsx`, `src/app/robots.ts`, `src/app/sitemap.ts`, `src/components/Contact.tsx`, `src/components/Hero.tsx`, `instructions.md`.
 
+### 2026-12-24: tighter spacing between sections
+- Reduced the empty space below the gallery's "View more" button (before International Events) and below the social icons in Contact (before the footer). Spacing is set by the `py-`/`pt-`/`pb-` classes on each section's top tag: `Gallery.tsx`, `International.tsx`, `Contact.tsx`.
+- Files touched: `src/components/Gallery.tsx`, `src/components/International.tsx`, `src/components/Contact.tsx`, `instructions.md`.
+
 <!-- Add new entries below this line -->

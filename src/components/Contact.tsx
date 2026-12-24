@@ -35,7 +35,7 @@ export function Contact() {
   }
 
   return (
-    <section id="contact" className="mx-auto max-w-7xl px-5 py-24 sm:px-8 sm:py-32">
+    <section id="contact" className="mx-auto max-w-7xl px-5 pb-14 pt-24 sm:px-8 sm:pb-16 sm:pt-32">
       <SectionHeading
         eyebrow="Let's talk"
         title="Plan your next event with us"
