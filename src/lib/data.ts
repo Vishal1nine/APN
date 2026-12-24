@@ -102,7 +102,6 @@ export const gallery: GalleryItem[] = [
   { id: 32, title: "PRISM Prostate Cancer Symposium Stage", category: "Events", type: "image", src: "/gallery/events/prism-prostate-cancer-symposium-stage.jpg", width: 2000, height: 900 },
   { id: 33, title: "Gurucool Business Building Seminar", category: "Events", type: "image", src: "/gallery/events/gurucool-business-building-seminar.jpg", width: 2000, height: 900 },
   { id: 34, title: "Autodesk Tech Studio Conference", category: "Events", type: "image", src: "/gallery/events/autodesk-tech-studio-conference.jpg", width: 2000, height: 900 },
-  { id: 35, title: "Fairy-Themed Celebration Décor", category: "Events", type: "image", src: "/gallery/events/fairy-themed-celebration-decor.jpg", width: 2000, height: 900 },
   { id: 36, title: "Vertigo ISP Scientific Meet", category: "Events", type: "image", src: "/gallery/events/vertigo-isp-scientific-meet.jpg", width: 2000, height: 900 },
   { id: 37, title: "Dr. Reddy's Nephrology Forum: Remodel the CKM Journey", category: "Events", type: "image", src: "/gallery/events/dr-reddys-nephrology-remodel-ckm-forum.jpg", width: 2000, height: 900 },
   { id: 38, title: "Seminar Hall with Round-Table Seating", category: "Events", type: "image", src: "/gallery/events/seminar-hall-round-table-seating.jpg", width: 2000, height: 900 },
@@ -119,15 +118,21 @@ export const gallery: GalleryItem[] = [
   { id: 30, title: "SMB Silvee Exhibition Stall", category: "Exhibitions", type: "image", src: "/gallery/exhibitions/smb-silvee-stall.jpg", width: 1500, height: 2000 },
 ];
 
-// Hero slideshow. Put photos in `public/hero/` (e.g. /hero/1.jpg) or use Cloudinary URLs.
-// Slides without `src` show a brand-coloured placeholder. Use wide (landscape) photos, about 1920px wide.
+// Hero slideshow. Photos can be any file in `public/` (for example one already in the gallery) or a Cloudinary URL.
+// Slides without `src` show a brand-coloured placeholder. Use wide (landscape) photos.
 export type HeroSlide = { src?: string; alt: string };
 
 export const heroSlides: HeroSlide[] = [
-  { alt: "Corporate event in a 5-star hotel" },
-  { alt: "Brand activation at a mall" },
-  { alt: "Bank branch branding" },
-  { alt: "Exhibition stall" },
+  { src: "/gallery/events/prism-prostate-cancer-symposium-stage.jpg", alt: "PRISM prostate cancer symposium stage" },
+  { src: "/gallery/activations-promotions/airtel-womens-day-stage.jpg", alt: "Airtel Women's Day stage décor" },
+  { src: "/gallery/exhibitions/usv-pharma-stall.jpg", alt: "USV exhibition stall" },
+  { src: "/gallery/branding/idee-irus-eyewear-lightboxes.jpg", alt: "IDEE and IRUS eyewear backlit displays" },
+  { src: "/gallery/events/dr-reddys-nephrology-remodel-ckm-forum.jpg", alt: "Dr. Reddy's Nephrology forum stage" },
+  { src: "/gallery/activations-promotions/airtel-durga-puja-backdrop.jpg", alt: "Airtel Durga Puja backdrop" },
+  { src: "/gallery/exhibitions/la-renon-corner-stall.jpg", alt: "La Renon exhibition stall" },
+  { src: "/gallery/branding/jcb-showroom-wall-branding.jpg", alt: "JCB showroom wall branding" },
+  { src: "/gallery/events/autodesk-tech-studio-conference.jpg", alt: "Autodesk Tech Studio conference" },
+  { src: "/gallery/events/vertigo-isp-scientific-meet.jpg", alt: "Vertigo ISP scientific meet" },
 ];
 
 export const international = {
