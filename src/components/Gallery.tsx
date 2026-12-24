@@ -48,8 +48,7 @@ function Tile({ item, index }: { item: GalleryItem; index: number }) {
         </span>
       )}
       <div className="absolute inset-x-0 bottom-0 p-5">
-        <p className="text-brand text-xs font-medium uppercase tracking-widest">{item.category}</p>
-        <h3 className="mt-1 font-serif text-xl">{item.title}</h3>
+        <h3 className="font-serif text-xl">{item.title}</h3>
       </div>
     </div>
   );
@@ -165,8 +164,7 @@ export function Gallery() {
                   </div>
                 )}
               </div>
-              <p className="text-brand mt-4 text-xs uppercase tracking-widest">{current.category}</p>
-              <h3 className="font-serif text-3xl">{current.title}</h3>
+              <h3 className="mt-4 font-serif text-3xl">{current.title}</h3>
             </div>
           </motion.div>
         )}
