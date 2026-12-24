@@ -22,8 +22,8 @@ export function International() {
           {international.points.map((p, i) => (
             <Reveal key={p.title} delay={i * 0.1}>
               <div className="h-full rounded-2xl border border-line bg-card p-8">
-                <span className="text-brand font-serif text-4xl">{String(i + 1).padStart(2, "0")}</span>
-                <h3 className="mt-3 font-serif text-2xl">{p.title}</h3>
+                <span className="bg-brand block h-0.5 w-10 rounded-full" />
+                <h3 className="mt-5 font-serif text-3xl">{p.title}</h3>
                 <p className="mt-3 text-sm leading-relaxed text-white/60">{p.text}</p>
               </div>
             </Reveal>

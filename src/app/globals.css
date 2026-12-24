@@ -80,3 +80,8 @@ body {
   html { scroll-behavior: auto; }
   * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
 }
+
+/* Numbers in the serif font use lining (capital-height) figures, not old-style ones */
+.font-serif {
+  font-variant-numeric: lining-nums;
+}

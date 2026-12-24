@@ -25,7 +25,7 @@ export function About() {
           {stats.map((s, i) => (
             <Reveal key={s.label} delay={i * 0.08}>
               <div className="rounded-2xl border border-line bg-card p-7 text-center">
-                <p className="text-brand font-serif text-5xl">{s.value}</p>
+                <p className="text-brand text-5xl font-semibold tracking-tight">{s.value}</p>
                 <p className="mt-2 text-sm text-white/60">{s.label}</p>
               </div>
             </Reveal>

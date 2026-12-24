@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { company, socials } from "@/lib/data";
-import { FacebookIcon, GmailIcon, InstagramIcon, MapPinIcon, PhoneIcon, WhatsAppIcon } from "./icons";
+import { FacebookIcon, GmailIcon, InstagramIcon, LinkedInIcon, MapPinIcon, PhoneIcon, WhatsAppIcon } from "./icons";
 import { Reveal, SectionHeading } from "./Reveal";
 
 type Status = "idle" | "sending" | "sent" | "error";
@@ -41,7 +41,7 @@ export function Contact() {
       />
       <div className="grid gap-10 lg:grid-cols-5">
         <Reveal className="lg:col-span-2">
-          <div className="space-y-7 rounded-2xl border border-line bg-card p-8">
+          <div className="flex h-full flex-col justify-between gap-7 rounded-2xl border border-line bg-card p-8">
             <div>
               <p className="text-xs uppercase tracking-widest text-white/40">Talk to our team</p>
               <ul className="mt-3 space-y-3">
@@ -82,7 +82,7 @@ export function Contact() {
               <p className="text-xs uppercase tracking-widest text-white/40">Connect with us</p>
               <ul className="mt-3 flex gap-3">
                 {socials.map((s) => {
-                  const Icon = s.id === "instagram" ? InstagramIcon : s.id === "facebook" ? FacebookIcon : MapPinIcon;
+                  const Icon = s.id === "instagram" ? InstagramIcon : s.id === "facebook" ? FacebookIcon : s.id === "linkedin" ? LinkedInIcon : MapPinIcon;
                   const base = "flex h-12 w-12 items-center justify-center rounded-full border border-line";
                   return (
                     <li key={s.id}>
@@ -131,7 +131,7 @@ export function Contact() {
         </Reveal>
 
         <Reveal delay={0.1} className="lg:col-span-3">
-          <form onSubmit={onSubmit} className="space-y-4 rounded-2xl border border-line bg-card p-8">
+          <form onSubmit={onSubmit} className="h-full space-y-4 rounded-2xl border border-line bg-card p-8">
             <div className="grid gap-4 sm:grid-cols-2">
               <label className="block">
                 <span className="sr-only">Name</span>
