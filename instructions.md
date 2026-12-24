@@ -59,7 +59,7 @@ Check a production build before publishing: `npm run build`.
 | Stats (events delivered, years...) | `src/lib/data.ts` → `stats` |
 | Testimonials | `src/lib/data.ts` → `testimonials` |
 | Headline and hero text | `src/components/Hero.tsx` |
-| Hero background slideshow photos | `src/lib/data.ts` → `heroSlides` (put photos in `public/hero/` and set `src: "/hero/1.jpg"`, or use a Cloudinary URL). Add or remove slides freely; they change every 5.5 seconds |
+| Hero background slideshow photos | `src/lib/data.ts` → `heroSlides` (set `src` to any photo file in `public/`, such as one already in `public/gallery/`, or to a Cloudinary URL). Add or remove slides freely; they change every 5.5 seconds |
 | International Events section text | `src/lib/data.ts` → `international` |
 | Top bar links | `src/components/Navbar.tsx` → `links` |
 | About text | `src/components/About.tsx` |
@@ -135,7 +135,8 @@ Every enquiry from the "Send enquiry" form is emailed to `company.email` in `src
 
 - [ ] Replace all placeholder content (stats, testimonials, "Photo coming soon" tiles)
 - [ ] Add the business email address in `company.email` (data.ts) so the Gmail icon works
-- [ ] Add the real hero slideshow photos (`heroSlides`) and confirm the International Events text with the client
+- [x] Hero slideshow now uses real gallery photos (can be swapped any time in `heroSlides`)
+- [ ] Confirm the International Events text with the client
 - [ ] Cloudinary account created in the client's name; login given to the client
 - [ ] Enquiry email tested end to end on the live site; app password created under the client's own Gmail or mailbox (section 7)
 - [ ] Replace the temporary Gmail address in `company.email` with the company domain email
@@ -278,5 +279,10 @@ Newest entries at the bottom. Use this format:
 ### 2026-12-24: Category names removed from photo captions
 - The small category label (for example "BRANDING" or "ACTIVATIONS & PROMOTIONS") no longer appears on gallery photos or in the full-size viewer. Each photo now shows only its title. Visitors still find a category through the filter buttons above the gallery.
 - File touched: `src/components/Gallery.tsx`.
+
+### 2026-12-24: Hero slideshow now uses real photos
+- The slideshow behind the main headline now cycles through 10 photos from the gallery, mixing all four services: PRISM symposium, Airtel Women's Day stage, USV stall, IDEE & IRUS eyewear displays, Dr. Reddy's Nephrology forum, Airtel Durga Puja backdrop, La Renon stall, JCB showroom, Autodesk Tech Studio, Vertigo ISP.
+- The slideshow reuses the gallery files, so no new images were added. To change it, edit `heroSlides` in `src/lib/data.ts` (see section 5): add, remove or reorder lines, each pointing to a photo file.
+- File touched: `src/lib/data.ts`.
 
 <!-- Add new entries below this line -->
