@@ -324,4 +324,9 @@ Newest entries at the bottom. Use this format:
 - The form's error message now says "Please use the Call or WhatsApp buttons instead".
 - Files touched: `src/components/Contact.tsx`, `FloatingContact.tsx` (new, replaces `WhatsAppButton.tsx`), `Footer.tsx` (more bottom space on phones), `src/app/page.tsx`, `instructions.md`.
 
+### 2026-12-24: Social icons added under the contact form
+- The row of icons (Instagram, Facebook, LinkedIn, Google Maps pin, Gmail) now also appears in the Contact section, centered under the "Prefer to talk?" line, so visitors see them (and the Maps pin) without scrolling to the footer. The footer keeps its own row. The address stays only in the footer.
+- Links still come from `socials` and `company.email` in `src/lib/data.ts`. The row is a new reusable component, `src/components/SocialLinks.tsx`.
+- Files touched: `src/components/Contact.tsx`, `SocialLinks.tsx` (new), `instructions.md`.
+
 <!-- Add new entries below this line -->
