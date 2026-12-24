@@ -25,13 +25,14 @@ export const company = {
 
 // Social icons shown in the Contact section (icon only). Leave `href` empty until the page exists;
 // the icon is then shown dimmed and is not clickable.
-export const socials: { id: "instagram" | "facebook" | "maps"; name: string; href: string }[] = [
+export const socials: { id: "instagram" | "facebook" | "linkedin" | "maps"; name: string; href: string }[] = [
   { id: "instagram", name: "Instagram", href: "https://www.instagram.com/apn_events/" },
   {
     id: "facebook",
     name: "Facebook",
     href: "https://www.facebook.com/iDoEventsEntertainment?rdid=eVBzdQZklMug4zjh&share_url=https%3A%2F%2Fwww.facebook.com%2Fshare%2F1EAem3WquZ%2F",
   },
+  { id: "linkedin", name: "LinkedIn", href: "https://www.linkedin.com/company/apn-events-promotions/" },
   { id: "maps", name: "Google Maps", href: company.mapsUrl },
 ];
 

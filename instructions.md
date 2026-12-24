@@ -52,7 +52,7 @@ Check a production build before publishing: `npm run build`.
 | To change | Edit this file |
 | --- | --- |
 | Contact people (name and phone; call and WhatsApp links are created from these), address, business email | `src/lib/data.ts` → `contacts` and `company` (`email` turns the Gmail icon on) |
-| Instagram, Facebook, Google Maps icons and links | `src/lib/data.ts` → `socials` |
+| Instagram, Facebook, LinkedIn, Google Maps icons and links | `src/lib/data.ts` → `socials` |
 | Full address (Contact section), short city name (About text), Google Maps link | `src/lib/data.ts` → `company.address`, `company.city`, `company.mapsUrl` |
 | Services | `src/lib/data.ts` → `services` |
 | Gallery photos and videos | `src/lib/data.ts` → `gallery`. For a photo: save it in `public/gallery/<category-folder>/` (JPEG, about 2000px on the long side) and add a line with `src: "/gallery/<category-folder>/<file>.jpg"`, `width`, `height` (the saved file's size in pixels), and `focus` if a tall photo needs a different part shown in the tile. For a video: set `video` to a short clip URL or a YouTube/Vimeo embed URL |
@@ -299,5 +299,12 @@ Newest entries at the bottom. Use this format:
 - **Stats:** now "300+ Events delivered" and "100+ Happy clients" (years of experience and 24/7 support unchanged).
 - **Brands ribbon:** new slowly scrolling strip under the client reviews (pauses on hover, still for visitors with reduced motion). For now it shows brand names taken from the photos in the gallery (Airtel, Samsung, Tata Motors, JCB, IDFC FIRST Bank, City Union Bank, SBFC Finance, Decathlon, Epson, Too Yumm, Dr. Reddy's, Autodesk, Abbott, Macleods, Mankind Pharma, USV, Indchemie, La Renon, Drogyna, SMB, Gurucool, IDEE, IRUS). Replace with real logo images when available, and confirm the company may show each brand.
 - Files touched: `src/app/page.tsx`, `src/app/globals.css`, `src/components/Hero.tsx`, `HeroSlideshow.tsx`, `Services.tsx`, `International.tsx`, `About.tsx`, `Testimonials.tsx`, `Navbar.tsx`, new `Brands.tsx`, `src/lib/data.ts`, `instructions.md`.
+
+### 2026-12-24: Contact tidy-up, LinkedIn, number style
+- **Contact section:** the contact details box and the enquiry form are now the same height on desktop (the contact box spreads its content to match).
+- **LinkedIn:** added the LinkedIn icon to "Connect with us" (after Facebook), linking to https://www.linkedin.com/company/apn-events-promotions/. The link lives in `socials` in `src/lib/data.ts`.
+- **Fonts for the numbers:** the About numbers (300+, 10+, 100+, 24/7) now use the clean sans-serif font instead of the decorative serif, whose old-style digits looked uneven. Any other digits in serif text now use full-height (lining) figures.
+- **International Events cards:** numbers removed; each card has a short accent line above a larger heading, like the Services cards.
+- Files touched: `src/components/Contact.tsx`, `icons.tsx`, `About.tsx`, `International.tsx`, `src/app/globals.css`, `src/lib/data.ts`, `instructions.md`.
 
 <!-- Add new entries below this line -->
