@@ -53,6 +53,7 @@ Check a production build before publishing: `npm run build`.
 | --- | --- |
 | Contact people (name and phone; call and WhatsApp links are created from these), address, business email | `src/lib/data.ts` → `contacts` and `company` (`email` turns the Gmail icon on) |
 | Floating Call and WhatsApp buttons (hidden at the top; pop in after the Services section; each opens a list of the people) | `src/components/FloatingContact.tsx`; the people come from `contacts` in `src/lib/data.ts` |
+| Browser-tab icon (favicon) and phone home-screen icon | replace `src/app/icon.png` (512 x 512), `src/app/favicon.ico` and `src/app/apple-icon.png` (180 x 180). Currently the lotus on a black rounded square |
 | Link-preview image (shown when the site is shared on WhatsApp / social media) | replace `src/app/opengraph-image.png` and `src/app/twitter-image.png` (1200 x 630 px). Set `NEXT_PUBLIC_SITE_URL` once the domain exists (see `.env.example`) |
 | Instagram, Facebook, LinkedIn, Google Maps icons and links | `src/lib/data.ts` → `socials` |
 | Full address (Contact section), short city name (About text), Google Maps link | `src/lib/data.ts` → `company.address`, `company.city`, `company.mapsUrl` |
@@ -334,5 +335,11 @@ Newest entries at the bottom. Use this format:
 - **Events photos:** added 12 photos to the gallery under **Events** (files in `public/gallery/events/`, resized to at most 2000px, location data removed): Tata Steel I Secure photo booth, two Zydus "Rise of the Zydans" meeting photos, five Celagenex Achievers Award photos (photo wall, two backdrops, two stages), a Celagenex dance performance, Dassault Systèmes Mining Thought Leadership Forum, and two StudyGroup education fair photos. Events now has 24 photos. Titles were written from the signage in each photo.
 - **Hero slideshow:** now uses only photos from **Events** and **Activations & Promotions** (alternating): PRISM, Airtel Women's Day, Celagenex main stage, Airtel Durga Puja, Dr. Reddy's Nephrology, Tata Yodha van, Celagenex stage, Autodesk, Vertigo ISP, Celagenex dance performance. Change it in `heroSlides` in `src/lib/data.ts`.
 - Files touched: `src/components/FloatingContact.tsx`, `src/lib/data.ts`, `public/gallery/events/*`, `instructions.md`.
+
+### 2026-12-24: Hero uses Events and Exhibitions only; company icon in the browser tab
+- **Hero slideshow:** corrected so it uses only photos from **Events** and **Exhibitions** (alternating): PRISM, USV stall, Celagenex main stage, La Renon stall, Dr. Reddy's Nephrology, Macleods Osteva stall, Celagenex stage, Mankind / Drogyna / Dydroboon stall, Autodesk, Vertigo ISP. No Activations & Promotions or Branding photos. Change it in `heroSlides` in `src/lib/data.ts`.
+- **Browser-tab icon:** the default Next.js icon is replaced with the company's lotus mark on a black rounded square: `src/app/favicon.ico` (tab), `src/app/icon.png` and `src/app/apple-icon.png` (phone home screen and bookmarks). Browsers can keep the old icon cached for a while; a hard refresh or a new tab shows the new one.
+- **The "N" badge:** the round "N" in the bottom-left corner is Next.js's developer tool and only appears on the developer's own computer while running `npm run dev`. Visitors to the live site never see it, and it cannot be replaced with a logo. It is now hidden (`devIndicators: false` in `next.config.ts`; remove that line to bring it back).
+- Files touched: `src/lib/data.ts`, `next.config.ts`, `src/app/favicon.ico`, `src/app/icon.png`, `src/app/apple-icon.png`, `instructions.md`.
 
 <!-- Add new entries below this line -->

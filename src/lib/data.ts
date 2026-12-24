@@ -136,17 +136,17 @@ export const gallery: GalleryItem[] = [
 export type HeroSlide = { src?: string; alt: string };
 
 export const heroSlides: HeroSlide[] = [
-  // Only Events and Activations & Promotions photos are used here (alternating).
+  // Only Events and Exhibitions photos are used here (alternating).
   { src: "/gallery/events/prism-prostate-cancer-symposium-stage.jpg", alt: "PRISM prostate cancer symposium stage" },
-  { src: "/gallery/activations-promotions/airtel-womens-day-stage.jpg", alt: "Airtel Women's Day stage décor" },
+  { src: "/gallery/exhibitions/usv-pharma-stall.jpg", alt: "USV exhibition stall" },
   { src: "/gallery/events/celagenex-achievers-award-main-stage.jpg", alt: "Celagenex Achievers Award main stage" },
-  { src: "/gallery/activations-promotions/airtel-durga-puja-backdrop.jpg", alt: "Airtel Durga Puja backdrop" },
+  { src: "/gallery/exhibitions/la-renon-corner-stall.jpg", alt: "La Renon exhibition stall" },
   { src: "/gallery/events/dr-reddys-nephrology-remodel-ckm-forum.jpg", alt: "Dr. Reddy's Nephrology forum stage" },
-  { src: "/gallery/activations-promotions/tata-yodha-promo-van.jpg", alt: "Tata Yodha mobile promotion van" },
+  { src: "/gallery/exhibitions/macleods-osteva-stall.jpg", alt: "Macleods Osteva exhibition stall" },
   { src: "/gallery/events/celagenex-achievers-award-stage-lounge-seating.jpg", alt: "Celagenex Achievers Award stage" },
+  { src: "/gallery/exhibitions/mankind-drogyna-dydroboon-stall.jpg", alt: "Mankind, Drogyna and Dydroboon exhibition stall" },
   { src: "/gallery/events/autodesk-tech-studio-conference.jpg", alt: "Autodesk Tech Studio conference" },
   { src: "/gallery/events/vertigo-isp-scientific-meet.jpg", alt: "Vertigo ISP scientific meet" },
-  { src: "/gallery/events/celagenex-achievers-award-dance-performance.jpg", alt: "Dance performance at the Celagenex Achievers Award" },
 ];
 
 // International Events photos: add entries like { src: "/international/dubai-conference.jpg", alt: "Conference in Dubai" }.
