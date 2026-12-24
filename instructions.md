@@ -275,4 +275,8 @@ Newest entries at the bottom. Use this format:
 - Titles were written from the signage visible in each photo; edit them in `src/lib/data.ts` if wanted.
 - Files touched: `src/lib/data.ts`, `public/gallery/events/*`, `instructions.md`.
 
+### 2026-12-24: Category names removed from photo captions
+- The small category label (for example "BRANDING" or "ACTIVATIONS & PROMOTIONS") no longer appears on gallery photos or in the full-size viewer. Each photo now shows only its title. Visitors still find a category through the filter buttons above the gallery.
+- File touched: `src/components/Gallery.tsx`.
+
 <!-- Add new entries below this line -->
