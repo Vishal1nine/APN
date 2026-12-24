@@ -1,11 +1,12 @@
 "use client";
 
 import { useState } from "react";
-import { company, socials } from "@/lib/data";
-import { FacebookIcon, GmailIcon, InstagramIcon, LinkedInIcon, MapPinIcon, PhoneIcon, WhatsAppIcon } from "./icons";
 import { Reveal, SectionHeading } from "./Reveal";
 
 type Status = "idle" | "sending" | "sent" | "error";
+
+// Opens the floating Call / WhatsApp list (see FloatingContact.tsx)
+const open = (kind: "call" | "whatsapp") => window.dispatchEvent(new CustomEvent("apn:open-contact", { detail: kind }));
 
 const field =
   "w-full rounded-xl border border-line bg-black/40 px-4 py-3 text-white placeholder:text-white/35 outline-none transition focus:border-teal";
@@ -39,99 +40,9 @@ export function Contact() {
         title="Plan your next event with us"
         text="Tell us a little about what you have in mind and we will get back to you quickly."
       />
-      <div className="grid gap-10 lg:grid-cols-5">
-        <Reveal className="lg:col-span-2">
-          <div className="flex h-full flex-col justify-between gap-7 rounded-2xl border border-line bg-card p-8">
-            <div>
-              <p className="text-xs uppercase tracking-widest text-white/40">Talk to our team</p>
-              <ul className="mt-3 space-y-3">
-                {company.people.map((ph) => (
-                  <li key={ph.tel} className="flex items-center justify-between gap-3 rounded-xl border border-line bg-black/30 p-3 pl-4">
-                    <p className="font-serif text-xl leading-tight">{ph.name}</p>
-                    <span className="flex gap-2">
-                      <a
-                        href={ph.tel}
-                        aria-label={`Call ${ph.name}`}
-                        title={`Call ${ph.name}`}
-                        className="bg-brand flex h-11 w-11 items-center justify-center rounded-full text-black transition hover:scale-105"
-                      >
-                        <PhoneIcon className="h-5 w-5" />
-                      </a>
-                      <a
-                        href={ph.whatsapp}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label={`Chat with ${ph.name} on WhatsApp`}
-                        title={`WhatsApp ${ph.name}`}
-                        className="border-brand flex h-11 w-11 items-center justify-center rounded-full text-teal transition hover:scale-105"
-                      >
-                        <WhatsAppIcon className="h-5 w-5" />
-                      </a>
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <div>
-              <p className="text-xs uppercase tracking-widest text-white/40">Our address</p>
-              <p className="mt-1 text-lg leading-snug">{company.address}</p>
-            </div>
-
-            <div>
-              <p className="text-xs uppercase tracking-widest text-white/40">Connect with us</p>
-              <ul className="mt-3 flex gap-3">
-                {socials.map((s) => {
-                  const Icon = s.id === "instagram" ? InstagramIcon : s.id === "facebook" ? FacebookIcon : s.id === "linkedin" ? LinkedInIcon : MapPinIcon;
-                  const base = "flex h-12 w-12 items-center justify-center rounded-full border border-line";
-                  return (
-                    <li key={s.id}>
-                      {s.href ? (
-                        <a
-                          href={s.href}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          aria-label={s.name}
-                          title={s.name}
-                          className={`${base} text-white/80 transition hover:border-teal hover:text-teal`}
-                        >
-                          <Icon className="h-5 w-5" />
-                        </a>
-                      ) : (
-                        <span aria-label={`${s.name} (coming soon)`} title={`${s.name} (coming soon)`} className={`${base} text-white/30`}>
-                          <Icon className="h-5 w-5" />
-                        </span>
-                      )}
-                    </li>
-                  );
-                })}
-                <li>
-                  {company.email ? (
-                    <a
-                      href={`mailto:${company.email}?subject=${encodeURIComponent("Event enquiry")}`}
-                      aria-label={`Email us at ${company.email}`}
-                      title="Email us"
-                      className="flex h-12 w-12 items-center justify-center rounded-full border border-line text-white/80 transition hover:border-teal hover:text-teal"
-                    >
-                      <GmailIcon className="h-5 w-5" />
-                    </a>
-                  ) : (
-                    <span
-                      aria-label="Email (coming soon)"
-                      title="Email (coming soon)"
-                      className="flex h-12 w-12 items-center justify-center rounded-full border border-line text-white/30"
-                    >
-                      <GmailIcon className="h-5 w-5" />
-                    </span>
-                  )}
-                </li>
-              </ul>
-            </div>
-          </div>
-        </Reveal>
-
-        <Reveal delay={0.1} className="lg:col-span-3">
-          <form onSubmit={onSubmit} className="h-full space-y-4 rounded-2xl border border-line bg-card p-8">
+      <div className="mx-auto max-w-3xl">
+        <Reveal>
+          <form onSubmit={onSubmit} className="space-y-4 rounded-2xl border border-line bg-card p-8">
             <div className="grid gap-4 sm:grid-cols-2">
               <label className="block">
                 <span className="sr-only">Name</span>
@@ -163,7 +74,7 @@ export function Contact() {
               </label>
             </div>
             <label className="block">
-              <span className="sr-only">Event date</span>
+              <span className="mb-1.5 block text-sm text-white/60">Event date (optional)</span>
               <input name="date" type="date" className={field} />
             </label>
             <label className="block">
@@ -183,11 +94,23 @@ export function Contact() {
             <p role="status" aria-live="polite" className="min-h-6 text-center text-sm">
               {status === "sent" && <span className="text-teal">Thank you! We will contact you shortly.</span>}
               {status === "error" && (
-                <span className="text-red-400">Sorry, your enquiry could not be sent. Please call or WhatsApp us instead.</span>
+                <span className="text-red-400">Sorry, your enquiry could not be sent. Please use the Call or WhatsApp buttons instead.</span>
               )}
             </p>
           </form>
         </Reveal>
+
+        <p className="mt-8 text-center text-white/60">
+          Prefer to talk?{" "}
+          <button type="button" onClick={() => open("call")} className="text-teal font-medium underline-offset-4 hover:underline">
+            Call us
+          </button>{" "}
+          or{" "}
+          <button type="button" onClick={() => open("whatsapp")} className="text-teal font-medium underline-offset-4 hover:underline">
+            message us on WhatsApp
+          </button>
+          .
+        </p>
       </div>
     </section>
   );
