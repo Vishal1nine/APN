@@ -4,7 +4,7 @@ import { Reveal, SectionHeading } from "./Reveal";
 
 export function International() {
   return (
-    <section id="international" className="mx-auto max-w-7xl px-5 py-24 sm:px-8 sm:py-32">
+    <section id="international" className="mx-auto max-w-7xl px-5 pb-24 pt-14 sm:px-8 sm:pb-32 sm:pt-20">
       <div>
         <SectionHeading eyebrow="Beyond borders" title={international.title} text={international.text} />
         {internationalPhotos.length > 0 && (

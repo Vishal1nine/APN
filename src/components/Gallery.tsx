@@ -91,7 +91,7 @@ export function Gallery() {
   }, [current, close]);
 
   return (
-    <section id="work" className="bg-surface py-24 sm:py-32">
+    <section id="work" className="bg-surface pb-14 pt-24 sm:pb-16 sm:pt-32">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <SectionHeading
           eyebrow="Our work"
