@@ -6,10 +6,10 @@ import { useEffect, useState } from "react";
 const links = [
   { href: "#services", label: "Services" },
   { href: "#work", label: "Our Work" },
+  { href: "#international", label: "International Events" },
   { href: "#about", label: "About" },
   { href: "#testimonials", label: "Clients" },
   { href: "#contact", label: "Contact" },
-  { href: "#international", label: "International Events" },
 ];
 
 export function Navbar() {

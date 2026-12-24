@@ -51,8 +51,29 @@ body {
     linear-gradient(100deg, #a3d65c, #3cc7a0, #19b5ee) border-box;
 }
 
+.hero-shadow {
+  filter: drop-shadow(0 2px 14px rgba(0, 0, 0, 0.7));
+}
+
 .glow {
   box-shadow: 0 0 60px -10px rgba(60, 199, 160, 0.45);
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.marquee-track {
+  animation: marquee 50s linear infinite;
+}
+
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track { animation: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
