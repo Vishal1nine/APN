@@ -111,6 +111,18 @@ export const gallery: GalleryItem[] = [
   { id: 41, title: "Dr. Reddy's Neurocare Power Play Meet", category: "Events", type: "image", src: "/gallery/events/dr-reddys-neurocare-power-play-meet.jpg", width: 2000, height: 1125 },
   { id: 42, title: "Power Play: Play to Win Sales Meet", category: "Events", type: "image", src: "/gallery/events/power-play-play-to-win-sales-meet.jpg", width: 2000, height: 1123 },
   { id: 43, title: "Banquet Hall Round-Table Layout with Stage Lighting", category: "Events", type: "image", src: "/gallery/events/banquet-hall-round-table-stage-lighting.jpg", width: 2000, height: 1125 },
+  { id: 44, title: "Tata Steel I Secure Photo Booth", category: "Events", type: "image", src: "/gallery/events/tata-steel-i-secure-photo-booth.jpg", width: 900, height: 2000, focus: "center 40%" },
+  { id: 45, title: "Zydus Rise of the Zydans Sales Meet Stage", category: "Events", type: "image", src: "/gallery/events/zydus-rise-of-the-zydans-stage.jpg", width: 2000, height: 900 },
+  { id: 46, title: "Zydus Rise of the Zydans Meeting Hall", category: "Events", type: "image", src: "/gallery/events/zydus-rise-of-the-zydans-hall.jpg", width: 2000, height: 900 },
+  { id: 47, title: "Celagenex Achievers Award: I Love Celagenex Photo Wall", category: "Events", type: "image", src: "/gallery/events/celagenex-i-love-celagenex-photo-wall.jpg", width: 2000, height: 1333 },
+  { id: 48, title: "Celagenex Achievers Award Welcome Backdrop", category: "Events", type: "image", src: "/gallery/events/celagenex-achievers-award-welcome-backdrop.jpg", width: 2000, height: 1333 },
+  { id: 49, title: "Celagenex Achievers Award Stage with Lounge Seating", category: "Events", type: "image", src: "/gallery/events/celagenex-achievers-award-stage-lounge-seating.jpg", width: 2000, height: 1333 },
+  { id: 50, title: "Celagenex Achievers Award Main Stage", category: "Events", type: "image", src: "/gallery/events/celagenex-achievers-award-main-stage.jpg", width: 2000, height: 1333 },
+  { id: 51, title: "Celagenex Achievers Award Thai-Themed Backdrop", category: "Events", type: "image", src: "/gallery/events/celagenex-achievers-award-thai-themed-backdrop.jpg", width: 2000, height: 1333 },
+  { id: 52, title: "Celagenex Achievers Award Dance Performance", category: "Events", type: "image", src: "/gallery/events/celagenex-achievers-award-dance-performance.jpg", width: 2000, height: 1333 },
+  { id: 53, title: "Dassault Systèmes Mining Thought Leadership Forum", category: "Events", type: "image", src: "/gallery/events/dassault-systemes-mining-thought-leadership-forum.jpg", width: 1600, height: 1200 },
+  { id: 54, title: "StudyGroup Education Fair Hall Set-Up", category: "Events", type: "image", src: "/gallery/events/studygroup-education-fair-hall.jpg", width: 1600, height: 1200 },
+  { id: 55, title: "StudyGroup Education Fair Stage and Standees", category: "Events", type: "image", src: "/gallery/events/studygroup-education-fair-stage.jpg", width: 1600, height: 1200 },
   { id: 25, title: "Indchemie Health Specialities Exhibition Stall", category: "Exhibitions", type: "image", src: "/gallery/exhibitions/indchemie-health-specialities-stall.jpg", width: 1500, height: 2000 },
   { id: 26, title: "Macleods Osteva Exhibition Stall", category: "Exhibitions", type: "image", src: "/gallery/exhibitions/macleods-osteva-stall.jpg", width: 2000, height: 1500 },
   { id: 27, title: "La Renon Corner Exhibition Stall", category: "Exhibitions", type: "image", src: "/gallery/exhibitions/la-renon-corner-stall.jpg", width: 2000, height: 1500 },
@@ -124,16 +136,17 @@ export const gallery: GalleryItem[] = [
 export type HeroSlide = { src?: string; alt: string };
 
 export const heroSlides: HeroSlide[] = [
+  // Only Events and Activations & Promotions photos are used here (alternating).
   { src: "/gallery/events/prism-prostate-cancer-symposium-stage.jpg", alt: "PRISM prostate cancer symposium stage" },
   { src: "/gallery/activations-promotions/airtel-womens-day-stage.jpg", alt: "Airtel Women's Day stage décor" },
-  { src: "/gallery/exhibitions/usv-pharma-stall.jpg", alt: "USV exhibition stall" },
-  { src: "/gallery/branding/idee-irus-eyewear-lightboxes.jpg", alt: "IDEE and IRUS eyewear backlit displays" },
-  { src: "/gallery/events/dr-reddys-nephrology-remodel-ckm-forum.jpg", alt: "Dr. Reddy's Nephrology forum stage" },
+  { src: "/gallery/events/celagenex-achievers-award-main-stage.jpg", alt: "Celagenex Achievers Award main stage" },
   { src: "/gallery/activations-promotions/airtel-durga-puja-backdrop.jpg", alt: "Airtel Durga Puja backdrop" },
-  { src: "/gallery/exhibitions/la-renon-corner-stall.jpg", alt: "La Renon exhibition stall" },
-  { src: "/gallery/branding/jcb-showroom-wall-branding.jpg", alt: "JCB showroom wall branding" },
+  { src: "/gallery/events/dr-reddys-nephrology-remodel-ckm-forum.jpg", alt: "Dr. Reddy's Nephrology forum stage" },
+  { src: "/gallery/activations-promotions/tata-yodha-promo-van.jpg", alt: "Tata Yodha mobile promotion van" },
+  { src: "/gallery/events/celagenex-achievers-award-stage-lounge-seating.jpg", alt: "Celagenex Achievers Award stage" },
   { src: "/gallery/events/autodesk-tech-studio-conference.jpg", alt: "Autodesk Tech Studio conference" },
   { src: "/gallery/events/vertigo-isp-scientific-meet.jpg", alt: "Vertigo ISP scientific meet" },
+  { src: "/gallery/events/celagenex-achievers-award-dance-performance.jpg", alt: "Dance performance at the Celagenex Achievers Award" },
 ];
 
 // International Events photos: add entries like { src: "/international/dubai-conference.jpg", alt: "Conference in Dubai" }.

@@ -52,7 +52,7 @@ Check a production build before publishing: `npm run build`.
 | To change | Edit this file |
 | --- | --- |
 | Contact people (name and phone; call and WhatsApp links are created from these), address, business email | `src/lib/data.ts` → `contacts` and `company` (`email` turns the Gmail icon on) |
-| Floating Call and WhatsApp buttons (each opens a list of the people) | `src/components/FloatingContact.tsx`; the people come from `contacts` in `src/lib/data.ts` |
+| Floating Call and WhatsApp buttons (hidden at the top; pop in after the Services section; each opens a list of the people) | `src/components/FloatingContact.tsx`; the people come from `contacts` in `src/lib/data.ts` |
 | Link-preview image (shown when the site is shared on WhatsApp / social media) | replace `src/app/opengraph-image.png` and `src/app/twitter-image.png` (1200 x 630 px). Set `NEXT_PUBLIC_SITE_URL` once the domain exists (see `.env.example`) |
 | Instagram, Facebook, LinkedIn, Google Maps icons and links | `src/lib/data.ts` → `socials` |
 | Full address (Contact section), short city name (About text), Google Maps link | `src/lib/data.ts` → `company.address`, `company.city`, `company.mapsUrl` |
@@ -328,5 +328,11 @@ Newest entries at the bottom. Use this format:
 - The row of icons (Instagram, Facebook, LinkedIn, Google Maps pin, Gmail) now also appears in the Contact section, centered under the "Prefer to talk?" line, so visitors see them (and the Maps pin) without scrolling to the footer. The footer keeps its own row. The address stays only in the footer.
 - Links still come from `socials` and `company.email` in `src/lib/data.ts`. The row is a new reusable component, `src/components/SocialLinks.tsx`.
 - Files touched: `src/components/Contact.tsx`, `SocialLinks.tsx` (new), `instructions.md`.
+
+### 2026-12-24: Floating buttons appear after Services, 12 Events photos, hero uses Events and Activations only
+- **Floating Call and WhatsApp buttons:** now hidden while the visitor is on the slideshow and the Services section. They pop in with a quick bounce as soon as the end of Services scrolls past the top bar, and the first time they appear a soft ring pulses three times (then stops). If the visitor scrolls back to the top, the buttons tuck away again. With "reduce motion" turned on in the visitor's device they simply appear, with no animation. The trigger is in `src/components/FloatingContact.tsx`.
+- **Events photos:** added 12 photos to the gallery under **Events** (files in `public/gallery/events/`, resized to at most 2000px, location data removed): Tata Steel I Secure photo booth, two Zydus "Rise of the Zydans" meeting photos, five Celagenex Achievers Award photos (photo wall, two backdrops, two stages), a Celagenex dance performance, Dassault Systèmes Mining Thought Leadership Forum, and two StudyGroup education fair photos. Events now has 24 photos. Titles were written from the signage in each photo.
+- **Hero slideshow:** now uses only photos from **Events** and **Activations & Promotions** (alternating): PRISM, Airtel Women's Day, Celagenex main stage, Airtel Durga Puja, Dr. Reddy's Nephrology, Tata Yodha van, Celagenex stage, Autodesk, Vertigo ISP, Celagenex dance performance. Change it in `heroSlides` in `src/lib/data.ts`.
+- Files touched: `src/components/FloatingContact.tsx`, `src/lib/data.ts`, `public/gallery/events/*`, `instructions.md`.
 
 <!-- Add new entries below this line -->
