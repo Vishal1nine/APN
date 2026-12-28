@@ -361,4 +361,10 @@ Newest entries at the bottom. Use this format:
 - If a Hostinger build fails again, copy the last lines of the build log; the settings there should stay at Default.
 - Files touched: `package.json`, `package-lock.json`, `postcss.config.mjs`, `next.config.ts`, `instructions.md`.
 
+### 2026-12-28: company email on the website
+- `company.email` in `src/lib/data.ts` is now **prashant.mishra@apnevents.com** (was the temporary Gmail address). It is used by the email icon in Contact and the footer, as the default address that receives enquiries, and in the Google business details.
+- Enquiries are still sent over SMTP. By default this is Google (`smtp.gmail.com`, port 465), which suits a Google Workspace mailbox. New optional settings `SMTP_HOST` and `SMTP_PORT` allow another provider.
+- **Secrets stay out of the repo.** On the hosting site, set the environment variables `GMAIL_USER` (the sending mailbox), `GMAIL_APP_PASSWORD` (an app password, not the normal mailbox password), `CONTACT_TO_EMAIL` (where enquiries should arrive) and `NEXT_PUBLIC_SITE_URL` (`https://apnevents.com`). Redeploy after changing them.
+- Files touched: `src/lib/data.ts`, `src/app/api/contact/route.ts`, `.env.example`, `instructions.md`.
+
 <!-- Add new entries below this line -->

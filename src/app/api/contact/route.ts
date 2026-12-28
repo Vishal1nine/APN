@@ -42,8 +42,9 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: "Invalid email" }, { status: 400 });
   }
 
-  // Enquiries are sent through the company Gmail account (SMTP) and delivered to the same inbox.
-  // GMAIL_APP_PASSWORD is a Google "App password", not the normal Gmail password.
+  // Enquiries are sent through the company mailbox (SMTP) and delivered to the same inbox.
+  // Works with Google Workspace/Gmail by default. GMAIL_APP_PASSWORD is a Google "App password", not the normal mailbox password.
+  // If the mailbox is with another provider, set SMTP_HOST (and SMTP_PORT) too.
   const to = process.env.CONTACT_TO_EMAIL || company.email;
   const user = process.env.GMAIL_USER || company.email;
   const pass = (process.env.GMAIL_APP_PASSWORD || "").replace(/\s/g, "");
@@ -67,9 +68,9 @@ export async function POST(req: Request) {
 
   try {
     const transporter = nodemailer.createTransport({
-      host: "smtp.gmail.com",
-      port: 465,
-      secure: true,
+      host: process.env.SMTP_HOST || "smtp.gmail.com",
+      port: Number(process.env.SMTP_PORT) || 465,
+      secure: (Number(process.env.SMTP_PORT) || 465) === 465,
       auth: { user, pass },
     });
     await transporter.sendMail({
