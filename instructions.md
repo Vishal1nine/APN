@@ -354,4 +354,11 @@ Newest entries at the bottom. Use this format:
 - Reduced the empty space below the gallery's "View more" button (before International Events) and below the social icons in Contact (before the footer). Spacing is set by the `py-`/`pt-`/`pb-` classes on each section's top tag: `Gallery.tsx`, `International.tsx`, `Contact.tsx`.
 - Files touched: `src/components/Gallery.tsx`, `src/components/International.tsx`, `src/components/Contact.tsx`, `instructions.md`.
 
+### 2026-12-28: fix for the Hostinger build failure
+- **Problem:** Hostinger's server is too old (glibc) for Next.js 16's default Turbopack builder, so `next build` failed there. The code itself was fine.
+- **Fix:** the build now uses the Webpack builder (`"build": "next build --webpack"` in `package.json`). Tailwind CSS was moved from its Turbopack plug-in to the standard PostCSS plug-in (`postcss.config.mjs`, package `@tailwindcss/postcss`), because the Turbopack-only plug-in does not run under Webpack and would have left the site without styling. The `turbopack` block was removed from `next.config.ts`. The look of the site is unchanged.
+- `npm run dev` and `npm run build` work as before. After pulling, run `npm install` once (packages changed).
+- If a Hostinger build fails again, copy the last lines of the build log; the settings there should stay at Default.
+- Files touched: `package.json`, `package-lock.json`, `postcss.config.mjs`, `next.config.ts`, `instructions.md`.
+
 <!-- Add new entries below this line -->
